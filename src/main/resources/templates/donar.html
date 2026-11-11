@@ -397,12 +397,12 @@
                 }
                 
                 // Texto de ayuda
-                infoText.innerText = 'Serás redirigido de forma segura a PayPal para completar tu pago. PayPal permite pagar con tu cuenta o tarjeta.';
                 infoText.setAttribute('data-i18n', 'donar-paypal-info');
+                if (window.applyTranslations) window.applyTranslations();
                 
                 // Botón
-                submitText.innerText = 'Apoyo al proyecto';
                 submitText.setAttribute('data-i18n', 'donar-paypal-submit');
+                if (window.applyTranslations) window.applyTranslations();
                 submitBtn.className = 'w-full bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold py-4 rounded-xl text-lg shadow-lg shadow-[#0070ba]/30 transition-all flex items-center justify-center gap-3';
             } else if (method === 'qr') {
                 // Actualizar Tabs
