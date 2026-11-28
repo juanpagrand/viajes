@@ -28,7 +28,7 @@ const translations = {
         'story-specs': 'Motiva 49 · Velero oceánico de acero · Diseño danés · 1996 · Bandera noruega',
         'story-p1': 'El corazón de nuestra expedición es un Motiva 49 de 1996, de diseño danés. No fue elegido por lujo, sino por su robusta construcción y sus características para la navegación oceánica.',
         'story-p2': 'Actualmente continúa en proceso de modernización y preparación para futuras travesías. Cada sistema instalado y cada mejora realizada representan un paso más hacia nuestro objetivo.',
-        'story-p3': 'El Loco David es un Motiva 49 de 1996, actualmente en proceso de modernización. Su objetivo futuro es cruzar el Paso del Noroeste hacia Alaska, una de las rutas marítimas más desafiantes del planeta.',
+        'story-p3': 'Entre los principales objetivos de su futura navegación destaca el intento de cruzar el legendario Paso del Noroeste, una de las rutas marítimas más desafiantes del planeta.',
         'story-p4': 'Asimismo, contemplamos como posibilidades futuras a explorar la colaboración en investigaciones y toma de datos científicos sobre el medio ambiente ártico.',
         'story-p5': 'El Loco David es más que el velero de la expedición: es nuestro hogar, nuestra plataforma de trabajo y el medio que hará posible el viaje.',
         'story-quote': 'El barco no es el destino. Es lo que hace posible el viaje.',
@@ -264,7 +264,7 @@ const translations = {
         'story-specs': 'Motiva 49 · Steel-hulled Ocean-Going Sailing Yacht · Danish Design · 1996 · Norwegian Flag',
         'story-p1': 'At the heart of our expedition is a Danish-designed Motiva 49 from 1996. It was chosen not for luxury, but for its robust construction and suitability for ocean sailing.',
         'story-p2': 'The vessel currently continues in a process of modernization and preparation for future voyages. Every new system and improvement brings us one step closer to our goal.',
-        'story-p3': 'El Loco David is a Motiva 49 from 1996, currently undergoing modernization. Its future objective is to transit the Northwest Passage towards Alaska, one of the most challenging maritime routes on the planet.',
+        'story-p3': 'Among the primary objectives of its future voyages is the attempt to transit the legendary Northwest Passage, one of the most challenging maritime routes on the planet.',
         'story-p4': 'Furthermore, we look forward to exploring future possibilities for participating in scientific research and environmental data collection in the Arctic.',
         'story-p5': 'El Loco David is more than an expedition vessel. It is our home, our working platform, and the boat that will make this journey possible.',
         'story-quote': 'The vessel is not the destination. It is what makes the journey possible.',
@@ -735,7 +735,7 @@ const textReplacements = {
         "en": "Logout",
         "no": "Logg ut"
     },
-    
+
     // User / Routes page (Screenshot translations)
     "Rastreo de Expedición": {
         "en": "Expedition Tracking",
@@ -805,7 +805,7 @@ const textReplacements = {
         "en": "Route Ongoing",
         "no": "Rute Pågår"
     },
-    
+
     // User / Dashboard & Bitacora pages
     "Área Exclusiva para Tripulantes": {
         "en": "Exclusive Area for Crew Members",
@@ -855,7 +855,7 @@ const textReplacements = {
         "en": "Reports and memories directly from the Arctic Circle.",
         "no": "Rapporter og minner direkte fra polarsirkelen."
     },
-    
+
     // Admin Dashboard page
     "Operaciones": {
         "en": "Operations",
@@ -925,7 +925,7 @@ const textReplacements = {
         "en": "No captaincy description registered.",
         "no": "Ingen kapteinsbeskrivelse registrert."
     },
-    
+
     // Admin / Add Bitacora Form
     "Añadir Entrada a Bitácora": {
         "en": "Add Entry to Logbook",
@@ -959,7 +959,7 @@ const textReplacements = {
         "en": "Save Logbook",
         "no": "Lagre Loggbok"
     },
-    
+
     // Admin / Manage Destinations page
     "Añadir Nueva Ruta": {
         "en": "Add New Route",
@@ -1021,7 +1021,7 @@ const textReplacements = {
         "en": "Add your first route using the form.",
         "no": "Legg til din første rute ved hjelp av skjemaet."
     },
-    
+
     // Admin / Route Monitor page
     "Estado Actual": {
         "en": "Current Status",
@@ -1087,7 +1087,7 @@ const textReplacements = {
         "en": "Set Sail Now",
         "no": "Sett Seil Nå"
     },
-    
+
     // Admin / Manage Sponsors page
     "Nuevo Sponsor": {
         "en": "New Sponsor",
@@ -1133,7 +1133,7 @@ const textReplacements = {
         "en": "Deactivate",
         "no": "Deaktiver"
     },
-    
+
     // Admin / Manage Crew page
     "Estado del usuario actualizado correctamente.": {
         "en": "User status updated successfully.",
@@ -1159,7 +1159,7 @@ const textReplacements = {
         "en": "This is your account",
         "no": "Dette er din konto"
     },
-    
+
     // Admin / Create Admin page
     "Crear Nuevo Oficial": {
         "en": "Create New Officer",
@@ -1181,7 +1181,7 @@ const textReplacements = {
         "en": "Cancel and Go Back",
         "no": "Avbryt og Gå Tilbake"
     },
-    
+
     // Form fields general
     "Cancelar": {
         "en": "Cancel",
@@ -1195,18 +1195,18 @@ const textReplacements = {
 
 function changeLanguage(lang) {
     const isGoogleTranslatePage = !!document.getElementById('google_translate_element');
-    
+
     // Guardar en localStorage
     localStorage.setItem('preferred-language', lang);
-    
+
     const currentLangEl = document.getElementById('current-lang');
     if (currentLangEl) {
         currentLangEl.innerText = lang.toUpperCase();
     }
-    
+
     if (isGoogleTranslatePage) {
         document.documentElement.lang = 'es';
-        
+
         // Comprobar cookie de traducción actual para evitar bucles infinitos de recarga
         const getCookie = (name) => {
             const value = `; ${document.cookie}`;
@@ -1214,15 +1214,15 @@ function changeLanguage(lang) {
             if (parts.length === 2) return parts.pop().split(';').shift();
             return null;
         };
-        
+
         const currentTrans = getCookie('googtrans');
         const targetLang = lang === 'es' ? 'es' : lang;
         const targetTrans = "/es/" + targetLang;
-        
+
         // Si el idioma actual no coincide con el objetivo, sincronizamos la cookie y recargamos
         const isSpanishClean = !currentTrans && targetLang === 'es';
         const isMatched = currentTrans === targetTrans || (currentTrans === '/es/es' && targetLang === 'es');
-        
+
         if (!isMatched && !isSpanishClean) {
             syncGoogleTranslate(lang);
             window.location.reload();
@@ -1230,7 +1230,7 @@ function changeLanguage(lang) {
         }
     } else {
         document.documentElement.lang = lang;
-        
+
         // 1. Translate data-i18n attributes
         const elements = document.querySelectorAll('[data-i18n]');
         elements.forEach(el => {
@@ -1280,14 +1280,14 @@ function syncGoogleTranslate(lang) {
         const value = "/es/" + targetLang;
         const host = window.location.hostname;
         const domains = ["", host, "." + host];
-        
+
         if (host.includes('.') && !/^[0-9.]+$/.test(host) && host !== 'localhost') {
             const parts = host.split('.');
             if (parts.length >= 2) {
                 domains.push("." + parts.slice(-2).join('.'));
             }
         }
-        
+
         domains.forEach(dom => {
             const domStr = dom ? "; domain=" + dom : "";
             document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/" + domStr;
@@ -1295,7 +1295,7 @@ function syncGoogleTranslate(lang) {
         });
 
         document.cookie = "googtrans=" + value + "; path=/;";
-        
+
         if (host !== 'localhost' && host !== '127.0.0.1' && !/^[0-9.]+$/.test(host)) {
             const parts = host.split('.');
             if (parts.length >= 2) {
@@ -1306,7 +1306,7 @@ function syncGoogleTranslate(lang) {
     } catch (e) {
         console.error("Error al configurar cookie de Google Translate:", e);
     }
-    
+
     function trySync() {
         try {
             const googleCombo = document.querySelector('.goog-te-combo');
@@ -1316,19 +1316,19 @@ function syncGoogleTranslate(lang) {
                     const hasEsOption = Array.from(googleCombo.options).some(opt => opt.value === 'es');
                     targetValue = hasEsOption ? 'es' : '';
                 }
-                
+
                 // Forzamos el valor y disparamos eventos con propagación (bubbles: true)
                 googleCombo.value = targetValue;
-                
+
                 // Evento estándar moderno con propagación
                 googleCombo.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
-                
+
                 // Fallback para navegadores antiguos o de compatibilidad
                 try {
                     const event = document.createEvent('HTMLEvents');
                     event.initEvent('change', true, true);
                     googleCombo.dispatchEvent(event);
-                } catch (e) {}
+                } catch (e) { }
             } else if (attempts < maxAttempts) {
                 attempts++;
                 setTimeout(trySync, 250);
@@ -1337,18 +1337,18 @@ function syncGoogleTranslate(lang) {
             console.error("Error sincronizando Google Translate:", e);
         }
     }
-    
+
     trySync();
 }
 
 function translateTextNodes(rootNode, lang) {
     if (!rootNode) return;
-    
+
     const walker = document.createTreeWalker(
         rootNode,
         NodeFilter.SHOW_TEXT,
         {
-            acceptNode: function(node) {
+            acceptNode: function (node) {
                 let parent = node.parentNode;
                 while (parent && parent !== rootNode) {
                     if (parent.nodeName === 'SCRIPT' || parent.nodeName === 'STYLE' || (parent.hasAttribute && parent.hasAttribute('data-i18n'))) {
@@ -1404,17 +1404,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 1. Inject dropdown if not present
     if (!document.getElementById('lang-dropdown-container') && !document.getElementById('lang-btn')) {
-        const targetContainer = document.querySelector('nav .flex.items-center.gap-4') || 
-                                document.querySelector('nav div.flex.items-center.justify-between');
-        
+        const targetContainer = document.querySelector('nav .flex.items-center.gap-4') ||
+            document.querySelector('nav div.flex.items-center.justify-between');
+
         if (targetContainer) {
             const dropdown = document.createElement('div');
             dropdown.className = 'relative group';
             dropdown.id = 'lang-dropdown-container';
 
-            const isDarkModeAdmin = document.body.classList.contains('selection:bg-accent') || 
-                                    document.body.innerHTML.includes('text-accent') ||
-                                    window.location.pathname.includes('/admin');
+            const isDarkModeAdmin = document.body.classList.contains('selection:bg-accent') ||
+                document.body.innerHTML.includes('text-accent') ||
+                window.location.pathname.includes('/admin');
             const primaryColorClass = isDarkModeAdmin ? 'text-accent' : 'text-primaryLight';
             const primaryTextColor = isDarkModeAdmin ? 'text-accent' : 'text-primary';
 
@@ -1440,7 +1440,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span class="text-[10px] font-bold ${primaryTextColor}">NO</span></button>
                 </div>
             `;
-            
+
             if (targetContainer.classList.contains('justify-between')) {
                 const backLink = targetContainer.querySelector('a[href="/"], a[href="/login"], a[href="/admin"], a[href*="login"]');
                 if (backLink) {
@@ -1451,7 +1451,7 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 targetContainer.insertBefore(dropdown, targetContainer.firstChild);
             }
-            
+
             if (window.lucide) {
                 window.lucide.createIcons();
             }
@@ -1461,12 +1461,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Inject floating Vipps & PayPal buttons if not on excluded pages
     const path = window.location.pathname.toLowerCase();
     const isExcluded = path === '/' ||
-                       path.includes('admin') ||
-                       path.includes('login') ||
-                       path.includes('register') ||
-                       path.includes('forgot') ||
-                       path.includes('reset') ||
-                       path.includes('donar');
+        path.includes('admin') ||
+        path.includes('login') ||
+        path.includes('register') ||
+        path.includes('forgot') ||
+        path.includes('reset') ||
+        path.includes('donar');
 
     if (!isExcluded) {
         if (!document.getElementById('vipps-floating-btn')) {
@@ -1474,13 +1474,13 @@ document.addEventListener('DOMContentLoaded', () => {
             vippsBtn.id = 'vipps-floating-btn';
             vippsBtn.href = '/donar';
             vippsBtn.className = 'fixed bottom-6 right-6 z-[99] flex items-center gap-2 bg-[#ff5b24] hover:bg-[#e04a16] text-white font-bold py-3.5 px-6 rounded-full shadow-[0_10px_25px_rgba(255,91,36,0.4)] transition-all duration-300 hover:scale-105 hover:-translate-y-1';
-            
+
             vippsBtn.innerHTML = `
                 <i data-lucide="heart-handshake" class="w-5 h-5 text-white"></i>
                 <span data-i18n="donate-float-btn">Apoyo al proyecto con Vipps</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-white"></i>
             `;
-            
+
             document.body.appendChild(vippsBtn);
         }
 
@@ -1489,16 +1489,16 @@ document.addEventListener('DOMContentLoaded', () => {
             paypalBtn.id = 'paypal-floating-btn';
             paypalBtn.href = '/donar?method=paypal';
             paypalBtn.className = 'fixed bottom-[88px] right-6 z-[99] flex items-center gap-2 bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold py-3.5 px-6 rounded-full shadow-[0_10px_25px_rgba(0,112,186,0.4)] transition-all duration-300 hover:scale-105 hover:-translate-y-1';
-            
+
             paypalBtn.innerHTML = `
                 <i data-lucide="credit-card" class="w-5 h-5 text-white"></i>
                 <span data-i18n="donate-float-paypal-btn">Apoyo al proyecto con PayPal</span>
                 <i data-lucide="arrow-right" class="w-4 h-4 text-white"></i>
             `;
-            
+
             document.body.appendChild(paypalBtn);
         }
-        
+
         if (window.lucide) {
             window.lucide.createIcons();
         }
