@@ -26,7 +26,7 @@ const translations = {
         'story-subtitle': 'Conoce el corazón de nuestra expedición.',
         'story-h3': 'EL LOCO DAVID',
         'story-specs': 'Motiva 49 · Velero oceánico de acero · Diseño danés · 1996 · Bandera noruega',
-        'story-p1': 'El corazón de nuestra expedición es un Motiva 49 de 1996, de diseño danés. No fue elegido por lujo, sino por su robusta construcción y sus características para la navegación oceánica.',
+        'story-p1': 'El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.',
         'story-p2': 'Actualmente continúa en proceso de modernización y preparación para futuras travesías. Cada sistema instalado y cada mejora realizada representan un paso más hacia nuestro objetivo.',
         'story-p3': 'Entre los principales objetivos de su futura navegación destaca el intento de cruzar el legendario Paso del Noroeste, una de las rutas marítimas más desafiantes del planeta.',
         'story-p4': 'Asimismo, contemplamos como posibilidades futuras a explorar la colaboración en investigaciones y toma de datos científicos sobre el medio ambiente ártico.',
@@ -197,6 +197,8 @@ const translations = {
         'status-docked': 'ATRACADO EN PUERTO',
         'no-upcoming-departures': 'Próximamente anunciaremos nuestras próximas travesías.',
         'upcoming-planned-title': 'Próximos Destinos Planificados',
+        'routes-history-title': 'Historial de Travesías Finalizadas',
+        'admin-routes-history-title': 'Historial de Travesías',
         'nav-about': 'Sobre nosotros',
         'about-title-1': '¿Qué es el "Loco David"?',
         'about-p1-1': 'El Loco David no es una expedición.',
@@ -262,7 +264,7 @@ const translations = {
         'story-subtitle': 'Discover the heart of our expedition.',
         'story-h3': 'EL LOCO DAVID',
         'story-specs': 'Motiva 49 · Steel-hulled Ocean-Going Sailing Yacht · Danish Design · 1996 · Norwegian Flag',
-        'story-p1': 'At the heart of our expedition is a Danish-designed Motiva 49 from 1996. It was chosen not for luxury, but for its robust construction and suitability for ocean sailing.',
+        'story-p1': 'El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska',
         'story-p2': 'The vessel currently continues in a process of modernization and preparation for future voyages. Every new system and improvement brings us one step closer to our goal.',
         'story-p3': 'Among the primary objectives of its future voyages is the attempt to transit the legendary Northwest Passage, one of the most challenging maritime routes on the planet.',
         'story-p4': 'Furthermore, we look forward to exploring future possibilities for participating in scientific research and environmental data collection in the Arctic.',
@@ -433,6 +435,8 @@ const translations = {
         'status-docked': 'DOCKED IN PORT',
         'no-upcoming-departures': 'Our upcoming voyages will be announced here.',
         'upcoming-planned-title': 'Upcoming Planned Destinations',
+        'routes-history-title': 'Completed Voyages History',
+        'admin-routes-history-title': 'Voyages History',
         'nav-about': 'About Us',
         'about-title-1': 'What Is El Loco David?',
         'about-p1-1': 'El Loco David is not just an expedition.',
@@ -498,7 +502,7 @@ const translations = {
         'story-subtitle': 'Oppdag hjertet i ekspedisjonen vår.',
         'story-h3': 'EL LOCO DAVID',
         'story-specs': 'Motiva 49 · Havgående seilbåt med stålskrog · Dansk design · 1996 · Norsk flagg',
-        'story-p1': 'Hjertet i ekspedisjonen vår er en danskdesignet Motiva 49 fra 1996. Båten ble ikke valgt på grunn av luksus, men på grunn av sin robuste konstruksjon og sine egenskaper for havseilas.',
+        'story-p1': 'El Loco David er en danskdesignet Motiva 49 med stålskrog. Vi gjør båten klar for havseilas. Målet er å seile via Grønland og forsøke å krysse Nordvestpassasjen fra øst til vest før vi fortsetter mot Alaska.',
         'story-p2': 'Fartøyet fortsetter for tiden prosessen med modernisering og klargjøring for fremtidige seilaser. Hvert nye system og hver forbedring bringer oss ett skritt nærmere målet.',
         'story-p3': 'Blant hovedmålene for den fremtidige seilasen er å forsøke å gjennomføre den legendariske Nordvestpassasjen, en av verdens mest krevende sjøruter.',
         'story-p4': 'I tillegg ser vi på fremtidige muligheter for å bidra til vitenskapelig forskning og miljødatainnsamling i arktiske strøk.',
@@ -686,6 +690,8 @@ const translations = {
         'status-docked': 'FORTØYD I HAVN',
         'no-upcoming-departures': 'Kommende seilaser vil bli kunngjort her.',
         'upcoming-planned-title': 'Kommende Planlagte Destinasjoner',
+        'routes-history-title': 'Historikk over fullførte seilaser',
+        'admin-routes-history-title': 'Seilashistorikk',
         'nav-about': 'Om oss',
         'about-title-1': 'Hva er "Loco David"?',
         'about-p1-1': 'El Loco David er ikke en ekspedisjon.',
@@ -1058,6 +1064,14 @@ const textReplacements = {
     "Iniciar Travesía": {
         "en": "Start Voyage",
         "no": "Start Reise"
+    },
+    "Historial de Travesías Finalizadas": {
+        "en": "Completed Voyages History",
+        "no": "Historikk over fullførte seilaser"
+    },
+    "Historial de Travesías": {
+        "en": "Voyages History",
+        "no": "Seilashistorikk"
     },
     "Ruta iniciada correctamente. Cálculo estimado generado.": {
         "en": "Route started successfully. Estimated calculation generated.",
@@ -1472,7 +1486,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!document.getElementById('vipps-floating-btn')) {
             const vippsBtn = document.createElement('a');
             vippsBtn.id = 'vipps-floating-btn';
-            vippsBtn.href = '/donar';
+            vippsBtn.href = '/donar?method=qr';
             vippsBtn.className = 'fixed bottom-6 right-6 z-[99] flex items-center gap-2 bg-[#ff5b24] hover:bg-[#e04a16] text-white font-bold py-3.5 px-6 rounded-full shadow-[0_10px_25px_rgba(255,91,36,0.4)] transition-all duration-300 hover:scale-105 hover:-translate-y-1';
 
             vippsBtn.innerHTML = `

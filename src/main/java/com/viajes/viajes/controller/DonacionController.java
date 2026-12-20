@@ -4,6 +4,7 @@ import com.viajes.viajes.model.Donacion;
 import com.viajes.viajes.repository.DonacionRepository;
 import com.viajes.viajes.service.PayPalService;
 import com.viajes.viajes.service.VippsService;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -24,7 +25,8 @@ public class DonacionController {
     @Value("${app.base-url}")
     private String baseUrl;
 
-    public DonacionController(VippsService vippsService, PayPalService paypalService, DonacionRepository donacionRepository) {
+    public DonacionController(VippsService vippsService, PayPalService paypalService,
+            DonacionRepository donacionRepository) {
         this.vippsService = vippsService;
         this.paypalService = paypalService;
         this.donacionRepository = donacionRepository;
@@ -39,11 +41,15 @@ public class DonacionController {
     @PostMapping("/donar/procesar")
     public String processDonation(
             @RequestParam("amount") double amount,
-            @RequestParam(value = "paymentMethod", defaultValue = "vipps") String paymentMethod,
+            @RequestParam(value = "paymentMethod", defaultValue = "paypal") String paymentMethod,
+            HttpServletRequest request,
             Model model) {
-        
+
+        String effectiveBaseUrl = resolveBaseUrl(request);
+
         if (amount < 1 || amount > 100000) {
             model.addAttribute("error", "Monto no válido");
+            model.addAttribute("selectedMethod", paymentMethod);
             addBackUrlToModel(model);
             return "donar";
         }
@@ -58,19 +64,22 @@ public class DonacionController {
             donacion.setMetodoPago("PAYPAL");
             donacionRepository.save(donacion);
 
-            String returnUrl = baseUrl + "/donar/paypal/exito?orderId=" + orderId;
-            String cancelUrl = baseUrl + "/donar";
-            
+            String returnUrl = effectiveBaseUrl + "/donar/paypal/exito?orderId=" + orderId;
+            String cancelUrl = effectiveBaseUrl + "/donar?method=paypal";
+
             try {
-                java.util.Map<String, String> session = paypalService.createPaymentSession(amount, orderId, returnUrl, cancelUrl);
+                java.util.Map<String, String> session = paypalService.createPaymentSession(amount, orderId, returnUrl,
+                        cancelUrl);
                 donacion.setPaypalOrderId(session.get("paypalOrderId"));
                 donacionRepository.save(donacion);
 
                 return "redirect:" + session.get("redirectUrl");
             } catch (Exception e) {
+                System.err.println("Error al iniciar pago con PayPal: " + e.getMessage());
                 donacion.setEstado("FALLIDA");
                 donacionRepository.save(donacion);
-                model.addAttribute("error", "Error al iniciar el pago con PayPal: " + e.getMessage());
+                model.addAttribute("error", "Error al iniciar el pago con PayPal");
+                model.addAttribute("selectedMethod", paymentMethod);
                 addBackUrlToModel(model);
                 return "donar";
             }
@@ -84,11 +93,37 @@ public class DonacionController {
             donacion.setMetodoPago("VIPPS");
             donacionRepository.save(donacion);
 
-            String returnUrl = baseUrl + "/donar/exito?orderId=" + orderId;
-            String paymentUrl = vippsService.createPaymentSession(amount, orderId, returnUrl);
-
-            return "redirect:" + paymentUrl;
+            String returnUrl = effectiveBaseUrl + "/donar/exito?orderId=" + orderId;
+            try {
+                String paymentUrl = vippsService.createPaymentSession(amount, orderId, returnUrl);
+                return "redirect:" + paymentUrl;
+            } catch (Exception e) {
+                System.err.println("Error al iniciar pago con Vipps: " + e.getMessage());
+                donacion.setEstado("FALLIDA");
+                donacionRepository.save(donacion);
+                model.addAttribute("error", "Error al iniciar el pago con Vipps: " + e.getMessage());
+                model.addAttribute("selectedMethod", paymentMethod);
+                addBackUrlToModel(model);
+                return "donar";
+            }
         }
+    }
+
+    private String resolveBaseUrl(HttpServletRequest request) {
+        if (baseUrl != null && !baseUrl.isBlank() && !baseUrl.contains("localhost")) {
+            return baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+        }
+        String proto = request.getHeader("X-Forwarded-Proto");
+        String host = request.getHeader("X-Forwarded-Host");
+        if (proto != null && !proto.isBlank() && host != null && !host.isBlank()) {
+            return proto + "://" + host;
+        }
+        String scheme = request.getScheme();
+        String serverName = request.getServerName();
+        int serverPort = request.getServerPort();
+        boolean isDefaultPort = ("http".equals(scheme) && serverPort == 80)
+                || ("https".equals(scheme) && serverPort == 443);
+        return scheme + "://" + serverName + (isDefaultPort ? "" : ":" + serverPort);
     }
 
     @GetMapping("/donar/paypal/exito")
@@ -96,13 +131,13 @@ public class DonacionController {
             @RequestParam("orderId") String orderId,
             @RequestParam(value = "token", required = false) String token,
             Model model) {
-        
+
         donacionRepository.findByOrderId(orderId).ifPresent(donacion -> {
             String paypalId = donacion.getPaypalOrderId();
             if (paypalId == null || paypalId.isEmpty()) {
                 paypalId = token;
             }
-            
+
             boolean captureSuccess = paypalService.capturePayment(paypalId);
             donacion.setEstado(captureSuccess ? "COMPLETADA" : "FALLIDA");
             donacionRepository.save(donacion);
@@ -111,13 +146,12 @@ public class DonacionController {
         return "redirect:/donar/exito?orderId=" + orderId;
     }
 
-    // Solo muestra la pantalla de confirmación — la lógica real está en el webhook o retorno
+    // Solo muestra la pantalla de confirmación — la lógica real está en el webhook
+    // o retorno
     @GetMapping("/donar/exito")
     public String successDonation(@RequestParam("orderId") String orderId, Model model) {
         model.addAttribute("orderId", orderId);
-        donacionRepository.findByOrderId(orderId).ifPresent(d ->
-            model.addAttribute("estado", d.getEstado())
-        );
+        donacionRepository.findByOrderId(orderId).ifPresent(d -> model.addAttribute("estado", d.getEstado()));
         return "donar-exito";
     }
 
@@ -149,8 +183,8 @@ public class DonacionController {
 
     @GetMapping("/vipps/checkout/simulado")
     public String simulatedVippsCheckout(@RequestParam("orderId") String orderId,
-                                         @RequestParam("amount") double amount,
-                                         Model model) {
+            @RequestParam("amount") double amount,
+            Model model) {
         model.addAttribute("orderId", orderId);
         model.addAttribute("amount", amount);
         return "vipps-checkout";
@@ -158,9 +192,9 @@ public class DonacionController {
 
     @GetMapping("/paypal/checkout/simulado")
     public String simulatedPaypalCheckout(@RequestParam("orderId") String orderId,
-                                          @RequestParam("amount") double amount,
-                                          @RequestParam("paypalOrderId") String paypalOrderId,
-                                          Model model) {
+            @RequestParam("amount") double amount,
+            @RequestParam("paypalOrderId") String paypalOrderId,
+            Model model) {
         model.addAttribute("orderId", orderId);
         model.addAttribute("amount", amount);
         model.addAttribute("paypalOrderId", paypalOrderId);
@@ -170,7 +204,8 @@ public class DonacionController {
     private String extraerOrderId(String jsonBody) {
         try {
             int idx = jsonBody.indexOf("\"orderId\"");
-            if (idx == -1) return null;
+            if (idx == -1)
+                return null;
             int start = jsonBody.indexOf("\"", idx + 9) + 1;
             int end = jsonBody.indexOf("\"", start);
             return jsonBody.substring(start, end);

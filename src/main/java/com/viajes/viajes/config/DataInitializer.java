@@ -158,9 +158,9 @@ public class DataInitializer implements CommandLineRunner {
                 "Motiva 49 · Steel Ocean Sailboat · Built in Denmark · 1996 · Norwegian Flag",
                 "Motiva 49 · Stålseilbåt for havseilas · Bygget i Danmark · 1996 · Norsk flagg");
             createDesc("story-p1", "Inicio", "Historia del navío - Párrafo 1",
-                "El Loco David es un velero oceánico de acero construido en Dinamarca en 1996, concebido para navegación de larga distancia. Con sus 49 pies y más de 30 toneladas de desplazamiento, ofrece robustez, autonomía y capacidad para afrontar largas travesías oceánicas.",
-                "El Loco David is a 1996 Danish-built steel ocean sailboat designed for long-distance navigation. At 49 feet and boasting over 30 tons of displacement, it offers robustness, autonomy, and the capacity to tackle long oceanic voyages.",
-                "El Loco David er en stålseilbåt for havseilas bygget i Danmark i 1996, utformet for langdistansenavigasjon. Med sine 49 fot og over 30 tonns deplasement tilbyr den robusthet, autonomi og kapasitet til å håndtere lange havseilaser.");
+                "El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.",
+                "El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska",
+                "El Loco David er en danskdesignet Motiva 49 med stålskrog. Vi gjør båten klar for havseilas. Målet er å seile via Grønland og forsøke å krysse Nordvestpassasjen fra øst til vest før vi fortsetter mot Alaska.");
             createDesc("cap-title", "Inicio", "Nombre del Capitán",
                 "ALBERTO SIERRA",
                 "ALBERTO SIERRA",
@@ -181,6 +181,16 @@ public class DataInitializer implements CommandLineRunner {
                 "Hvert bidrag hjelper til med å vedlikeholde båten, forbedre systemer, dokumentere prosessen og forberede fremtidige reiser.<br/><br/>Du finansierer ikke et turisteventyr.<br/><br/>Du hjelper til med å bygge et reelt prosjekt.");
 
             System.out.println("Default custom descriptions initialized.");
+        } else {
+            customDescriptionRepository.findById("story-p1").ifPresent(desc -> {
+                String oldEs = "El Loco David es un velero oceánico de acero construido en Dinamarca en 1996, concebido para navegación de larga distancia. Con sus 49 pies y más de 30 toneladas de desplazamiento, ofrece robustez, autonomía y capacidad para afrontar largas travesías oceánicas.";
+                if (oldEs.equals(desc.getDescripcionEs())) {
+                    desc.setDescripcionEs("El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.");
+                    desc.setDescripcionEn("El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska");
+                    desc.setDescripcionNo("El Loco David er en danskdesignet Motiva 49 med stålskrog. Vi gjør båten klar for havseilas. Målet er å seile via Grønland og forsøke å krysse Nordvestpassasjen fra øst til vest før vi fortsetter mot Alaska.");
+                    customDescriptionRepository.save(desc);
+                }
+            });
         }
     }
 
