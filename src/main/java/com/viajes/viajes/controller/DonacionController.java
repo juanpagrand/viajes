@@ -79,6 +79,7 @@ public class DonacionController {
                 donacion.setEstado("FALLIDA");
                 donacionRepository.save(donacion);
                 model.addAttribute("error", "Error al iniciar el pago con PayPal");
+                model.addAttribute("errorKey", "donar-paypal-error");
                 model.addAttribute("selectedMethod", paymentMethod);
                 addBackUrlToModel(model);
                 return "donar";

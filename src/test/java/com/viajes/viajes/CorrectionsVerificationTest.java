@@ -168,7 +168,9 @@ class CorrectionsVerificationTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("donar"))
                 .andExpect(model().attribute("selectedMethod", "paypal"))
+                .andExpect(model().attribute("errorKey", "donar-paypal-error"))
                 .andExpect(content().string(containsString("value=\"paypal\"")))
+                .andExpect(content().string(containsString("data-i18n=\"donar-paypal-error\"")))
                 .andExpect(content().string(containsString("Error al iniciar el pago con PayPal")))
                 .andExpect(content().string(not(containsString("Simulated error"))));
 
@@ -251,5 +253,14 @@ class CorrectionsVerificationTest {
                 "user-bitacora.html should not call changeLanguage twice on load");
         assertTrue(translationsJs.contains("applyCustomTranslations(lang, true)"));
         assertTrue(translationsJs.contains("googtrans_reload_"));
+
+        // 7. Floating donate container stops before footer, hides over Hero on /, and PayPal error is in ES/EN/NO
+        assertTrue(translationsJs.contains("floating-donate-container"));
+        assertTrue(translationsJs.contains("document.getElementById('hero-vipps-btn')"));
+        assertTrue(translationsJs.contains("footer.getBoundingClientRect().top"));
+        assertTrue(translationsJs.contains("py-2.5 px-4 text-xs sm:py-3.5 sm:px-6 sm:text-base"));
+        assertTrue(translationsJs.contains("'donar-paypal-error': 'Error al iniciar el pago con PayPal'"));
+        assertTrue(translationsJs.contains("'donar-paypal-error': 'Error starting PayPal payment'"));
+        assertTrue(translationsJs.contains("'donar-paypal-error': 'Feil ved oppstart av PayPal-betaling'"));
     }
 }

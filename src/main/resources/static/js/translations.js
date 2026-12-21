@@ -38,6 +38,7 @@ const translations = {
         'donate-float-paypal-btn': 'Apoyo al proyecto con PayPal',
         'donar-select-method': 'Selecciona tu método de pago',
         'donar-paypal-submit': 'Apoyar el proyecto',
+        'donar-paypal-error': 'Error al iniciar el pago con PayPal',
         'cap-tag': 'Capitán',
         'cap-title': 'ALBERTO SIERRA',
         'cap-role': 'Capitán y líder de la expedición',
@@ -276,6 +277,7 @@ const translations = {
         'donate-float-paypal-btn': 'Support the project with PayPal',
         'donar-select-method': 'Select your payment method',
         'donar-paypal-submit': 'Support the project',
+        'donar-paypal-error': 'Error starting PayPal payment',
         'cap-tag': 'Captain',
         'cap-title': 'ALBERTO SIERRA',
         'cap-role': 'Captain and Expedition Leader',
@@ -514,6 +516,7 @@ const translations = {
         'donate-float-paypal-btn': 'Støtt prosjektet med PayPal',
         'donar-select-method': 'Velg betalingsmetode',
         'donar-paypal-submit': 'Støtt prosjektet',
+        'donar-paypal-error': 'Feil ved oppstart av PayPal-betaling',
         'cap-tag': 'Kaptein',
         'cap-title': 'ALBERTO SIERRA',
         'cap-role': 'Kaptein og ekspedisjonsleder',
@@ -1488,10 +1491,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // 2. Inject floating Vipps & PayPal buttons if not on excluded pages
+    // 2. Inject floating PayPal & Vipps buttons (visible on / after scrolling past Hero, stopping before footer)
     const path = window.location.pathname.toLowerCase();
-    const isExcluded = path === '/' ||
-        path.includes('admin') ||
+    const isExcluded = path.includes('admin') ||
         path.includes('login') ||
         path.includes('register') ||
         path.includes('forgot') ||
@@ -1499,35 +1501,75 @@ document.addEventListener('DOMContentLoaded', () => {
         path.includes('donar');
 
     if (!isExcluded) {
-        if (!document.getElementById('vipps-floating-btn')) {
-            const vippsBtn = document.createElement('a');
-            vippsBtn.id = 'vipps-floating-btn';
-            vippsBtn.href = '/donar?method=qr';
-            vippsBtn.className = 'fixed bottom-6 right-6 z-[99] flex items-center gap-2 bg-[#ff5b24] hover:bg-[#e04a16] text-white font-bold py-3.5 px-6 rounded-full shadow-[0_10px_25px_rgba(255,91,36,0.4)] transition-all duration-300 hover:scale-105 hover:-translate-y-1';
+        let donateContainer = document.getElementById('floating-donate-container');
+        if (!donateContainer) {
+            donateContainer = document.createElement('div');
+            donateContainer.id = 'floating-donate-container';
+            donateContainer.className = 'fixed right-4 sm:right-6 bottom-6 z-[99] flex flex-col items-end gap-2.5 sm:gap-3 transition-all duration-300';
 
-            vippsBtn.innerHTML = `
-                <i data-lucide="heart-handshake" class="w-5 h-5 text-white"></i>
-                <span data-i18n="donate-float-btn">Apoyo al proyecto con Vipps</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 text-white"></i>
-            `;
-
-            document.body.appendChild(vippsBtn);
-        }
-
-        if (!document.getElementById('paypal-floating-btn')) {
             const paypalBtn = document.createElement('a');
             paypalBtn.id = 'paypal-floating-btn';
             paypalBtn.href = '/donar?method=paypal';
-            paypalBtn.className = 'fixed bottom-[88px] right-6 z-[99] flex items-center gap-2 bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold py-3.5 px-6 rounded-full shadow-[0_10px_25px_rgba(0,112,186,0.4)] transition-all duration-300 hover:scale-105 hover:-translate-y-1';
-
+            paypalBtn.className = 'flex items-center gap-2 bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold py-2.5 px-4 text-xs sm:py-3.5 sm:px-6 sm:text-base rounded-full shadow-[0_10px_25px_rgba(0,112,186,0.4)] transition-all duration-300 hover:scale-105 hover:-translate-y-1';
             paypalBtn.innerHTML = `
-                <i data-lucide="credit-card" class="w-5 h-5 text-white"></i>
+                <i data-lucide="credit-card" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
                 <span data-i18n="donate-float-paypal-btn">Apoyo al proyecto con PayPal</span>
-                <i data-lucide="arrow-right" class="w-4 h-4 text-white"></i>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white"></i>
             `;
 
-            document.body.appendChild(paypalBtn);
+            const vippsBtn = document.createElement('a');
+            vippsBtn.id = 'vipps-floating-btn';
+            vippsBtn.href = '/donar?method=qr';
+            vippsBtn.className = 'flex items-center gap-2 bg-[#ff5b24] hover:bg-[#e04a16] text-white font-bold py-2.5 px-4 text-xs sm:py-3.5 sm:px-6 sm:text-base rounded-full shadow-[0_10px_25px_rgba(255,91,36,0.4)] transition-all duration-300 hover:scale-105 hover:-translate-y-1';
+            vippsBtn.innerHTML = `
+                <i data-lucide="heart-handshake" class="w-4 h-4 sm:w-5 sm:h-5 text-white"></i>
+                <span data-i18n="donate-float-btn">Apoyo al proyecto con Vipps</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white"></i>
+            `;
+
+            donateContainer.appendChild(paypalBtn);
+            donateContainer.appendChild(vippsBtn);
+            document.body.appendChild(donateContainer);
         }
+
+        const updateFloatingDonatePosition = () => {
+            const heroBtn = document.getElementById('hero-vipps-btn');
+            if (heroBtn) {
+                const heroRect = heroBtn.getBoundingClientRect();
+                if (heroRect.bottom > 0) {
+                    donateContainer.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+                    donateContainer.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                } else {
+                    donateContainer.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+                    donateContainer.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                }
+            }
+
+            const footer = document.querySelector('footer');
+            let bottomOffset = 24;
+            if (footer) {
+                const overlap = window.innerHeight - footer.getBoundingClientRect().top;
+                if (overlap > 0) {
+                    bottomOffset = 24 + overlap;
+                }
+            }
+            donateContainer.style.bottom = bottomOffset + 'px';
+        };
+
+        let ticking = false;
+        const onScrollOrResize = () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateFloatingDonatePosition();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        };
+
+        window.addEventListener('scroll', onScrollOrResize, { passive: true });
+        window.addEventListener('resize', onScrollOrResize, { passive: true });
+        updateFloatingDonatePosition();
 
         if (window.lucide) {
             window.lucide.createIcons();
