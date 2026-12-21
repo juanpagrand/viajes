@@ -183,9 +183,15 @@ public class DataInitializer implements CommandLineRunner {
             System.out.println("Default custom descriptions initialized.");
         } else {
             customDescriptionRepository.findById("story-p1").ifPresent(desc -> {
-                String oldEs = "El Loco David es un velero oceánico de acero construido en Dinamarca en 1996, concebido para navegación de larga distancia. Con sus 49 pies y más de 30 toneladas de desplazamiento, ofrece robustez, autonomía y capacidad para afrontar largas travesías oceánicas.";
-                if (oldEs.equals(desc.getDescripcionEs())) {
-                    desc.setDescripcionEs("El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.");
+                String newEs = "El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.";
+                String currentEs = desc.getDescripcionEs() != null ? desc.getDescripcionEs() : "";
+                boolean isLegacy = !newEs.equals(currentEs) && (
+                        currentEs.contains("1996")
+                        || currentEs.contains("El corazón del proyecto")
+                        || currentEs.contains("El corazón de nuestra expedición")
+                        || currentEs.contains("construido en Dinamarca"));
+                if (isLegacy) {
+                    desc.setDescripcionEs(newEs);
                     desc.setDescripcionEn("El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska");
                     desc.setDescripcionNo("El Loco David er en danskdesignet Motiva 49 med stålskrog. Vi gjør båten klar for havseilas. Målet er å seile via Grønland og forsøke å krysse Nordvestpassasjen fra øst til vest før vi fortsetter mot Alaska.");
                     customDescriptionRepository.save(desc);

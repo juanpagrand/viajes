@@ -60,7 +60,7 @@
                         <img th:src="@{/images/logo-locodavid.jpg}" class="w-full h-full object-cover rounded-full" alt="Logo">
                     </div>
                 </div>
-                <div class="font-bold text-xl tracking-wide text-white">EL LOCO <span class="text-primary font-light">DAVID</span></div>
+                <div class="font-bold text-xl tracking-wide text-white notranslate" translate="no">EL LOCO <span class="text-primary font-light">DAVID</span></div>
             </div>
 
             <div class="hidden md:flex items-center gap-10 text-sm font-medium text-slate-300">
@@ -184,7 +184,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-10">
                 <!-- Branding -->
                 <div class="text-center md:text-left">
-                    <h4 class="text-white text-2xl font-bold tracking-wider mb-2">EL LOCO <span
+                    <h4 class="text-white text-2xl font-bold tracking-wider mb-2 notranslate" translate="no">EL LOCO <span
                             class="text-primary font-light">DAVID</span></h4>
                     <p class="text-slate-400 mb-4" data-i18n="foot-desc">Expedición Marítima Polar</p>
                     <div class="mb-6">
@@ -299,10 +299,6 @@
                     for (const key in custom[lang]) {
                         translations[lang][key] = custom[lang][key];
                     }
-                }
-                const savedLang = localStorage.getItem('preferred-language') || document.documentElement.lang || 'es';
-                if (typeof changeLanguage === 'function') {
-                    changeLanguage(savedLang);
                 }
             }
         })();

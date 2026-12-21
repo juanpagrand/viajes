@@ -1207,6 +1207,70 @@ const textReplacements = {
     }
 };
 
+function applyCustomTranslations(lang, protectFromGoogleTranslate) {
+    // 1. Translate data-i18n attributes
+    const elements = document.querySelectorAll('[data-i18n]');
+    elements.forEach(el => {
+        if (protectFromGoogleTranslate) {
+            el.classList.add('notranslate');
+            el.setAttribute('translate', 'no');
+        }
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = translations[lang][key];
+            } else {
+                el.innerHTML = translations[lang][key];
+            }
+        }
+    });
+
+    // 1.1. Translate data-i18n-alt attributes
+    const altElements = document.querySelectorAll('[data-i18n-alt]');
+    altElements.forEach(el => {
+        const key = el.getAttribute('data-i18n-alt');
+        if (translations[lang] && translations[lang][key]) {
+            el.alt = translations[lang][key];
+        }
+    });
+
+    // Update PayPal href paths dynamically
+    const paypalLinks = document.querySelectorAll('[data-paypal-path]');
+    const paypalLang = (lang === 'en') ? 'us' : lang;
+    paypalLinks.forEach(link => {
+        const path = link.getAttribute('data-paypal-path');
+        if (path === 'home') {
+            link.href = `https://www.paypal.com/${paypalLang}/webapps/mpp/ua/legalagreement-full`;
+        } else {
+            link.href = `https://www.paypal.com/${paypalLang}/legalhub/${path}`;
+        }
+    });
+}
+
+function setGoogleTranslateCookie(lang) {
+    const targetLang = lang === 'es' ? 'es' : lang;
+    const value = "/es/" + targetLang;
+    const host = window.location.hostname;
+    const domains = ["", host, "." + host];
+
+    if (host.includes('.') && !/^[0-9.]+$/.test(host) && host !== 'localhost') {
+        const parts = host.split('.');
+        if (parts.length >= 2) {
+            domains.push("." + parts.slice(-2).join('.'));
+        }
+    }
+
+    domains.forEach(dom => {
+        const domStr = dom ? "; domain=" + dom : "";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/" + domStr;
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/" + domStr + ";";
+    });
+
+    if (targetLang !== 'es') {
+        document.cookie = "googtrans=" + value + "; path=/;";
+    }
+}
+
 function changeLanguage(lang) {
     const isGoogleTranslatePage = !!document.getElementById('google_translate_element');
 
@@ -1221,64 +1285,43 @@ function changeLanguage(lang) {
     if (isGoogleTranslatePage) {
         document.documentElement.lang = 'es';
 
-        // Comprobar cookie de traducción actual para evitar bucles infinitos de recarga
-        const getCookie = (name) => {
-            const value = `; ${document.cookie}`;
-            const parts = value.split(`; ${name}=`);
-            if (parts.length === 2) return parts.pop().split(';').shift();
-            return null;
+        // Aplicar traducciones exactas de data-i18n y protegerlas de Google Translate
+        applyCustomTranslations(lang, true);
+
+        // Comprobar todas las cookies googtrans para evitar bucles de recarga cuando hay duplicados
+        const getGoogTransValues = () => {
+            return document.cookie
+                .split(';')
+                .map(c => c.trim())
+                .filter(c => c.startsWith('googtrans='))
+                .map(c => c.substring('googtrans='.length));
         };
 
-        const currentTrans = getCookie('googtrans');
+        const transValues = getGoogTransValues();
         const targetLang = lang === 'es' ? 'es' : lang;
         const targetTrans = "/es/" + targetLang;
 
-        // Si el idioma actual no coincide con el objetivo, sincronizamos la cookie y recargamos
-        const isSpanishClean = !currentTrans && targetLang === 'es';
-        const isMatched = currentTrans === targetTrans || (currentTrans === '/es/es' && targetLang === 'es');
+        const isSpanishClean = targetLang === 'es' && (transValues.length === 0 || transValues.every(v => v === '/es/es'));
+        const isMatched = transValues.length > 0 && transValues.every(v => v === targetTrans);
 
         if (!isMatched && !isSpanishClean) {
-            syncGoogleTranslate(lang);
-            window.location.reload();
-            return;
+            setGoogleTranslateCookie(lang);
+            const reloadKey = 'googtrans_reload_' + targetLang;
+            if (!sessionStorage.getItem(reloadKey)) {
+                sessionStorage.setItem(reloadKey, '1');
+                window.location.reload();
+                return;
+            }
+        } else {
+            Object.keys(sessionStorage).forEach(k => {
+                if (k.startsWith('googtrans_reload_')) {
+                    sessionStorage.removeItem(k);
+                }
+            });
         }
     } else {
         document.documentElement.lang = lang;
-
-        // 1. Translate data-i18n attributes
-        const elements = document.querySelectorAll('[data-i18n]');
-        elements.forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[lang] && translations[lang][key]) {
-                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                    el.placeholder = translations[lang][key];
-                } else {
-                    el.innerHTML = translations[lang][key];
-                }
-            }
-        });
-
-        // 1.1. Translate data-i18n-alt attributes
-        const altElements = document.querySelectorAll('[data-i18n-alt]');
-        altElements.forEach(el => {
-            const key = el.getAttribute('data-i18n-alt');
-            if (translations[lang] && translations[lang][key]) {
-                el.alt = translations[lang][key];
-            }
-        });
-
-        // Update PayPal href paths dynamically
-        const paypalLinks = document.querySelectorAll('[data-paypal-path]');
-        const paypalLang = (lang === 'en') ? 'us' : lang;
-        paypalLinks.forEach(link => {
-            const path = link.getAttribute('data-paypal-path');
-            if (path === 'home') {
-                link.href = `https://www.paypal.com/${paypalLang}/webapps/mpp/ua/legalagreement-full`;
-            } else {
-                link.href = `https://www.paypal.com/${paypalLang}/legalhub/${path}`;
-            }
-        });
-
+        applyCustomTranslations(lang, false);
         // 2. Translate raw text nodes that match exact Spanish strings
         translateTextNodes(document.body, lang);
     }
@@ -1288,35 +1331,8 @@ function syncGoogleTranslate(lang) {
     let attempts = 0;
     const maxAttempts = 20; // 5 segundos max
 
-    // Configurar la cookie googtrans de manera robusta y sin duplicados
     try {
-        const targetLang = lang === 'es' ? 'es' : lang;
-        const value = "/es/" + targetLang;
-        const host = window.location.hostname;
-        const domains = ["", host, "." + host];
-
-        if (host.includes('.') && !/^[0-9.]+$/.test(host) && host !== 'localhost') {
-            const parts = host.split('.');
-            if (parts.length >= 2) {
-                domains.push("." + parts.slice(-2).join('.'));
-            }
-        }
-
-        domains.forEach(dom => {
-            const domStr = dom ? "; domain=" + dom : "";
-            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/" + domStr;
-            document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/" + domStr + ";";
-        });
-
-        document.cookie = "googtrans=" + value + "; path=/;";
-
-        if (host !== 'localhost' && host !== '127.0.0.1' && !/^[0-9.]+$/.test(host)) {
-            const parts = host.split('.');
-            if (parts.length >= 2) {
-                const parentDomain = "." + parts.slice(-2).join('.');
-                document.cookie = "googtrans=" + value + "; path=/; domain=" + parentDomain + ";";
-            }
-        }
+        setGoogleTranslateCookie(lang);
     } catch (e) {
         console.error("Error al configurar cookie de Google Translate:", e);
     }

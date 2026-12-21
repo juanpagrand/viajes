@@ -199,7 +199,7 @@ class CorrectionsVerificationTest {
 
         CustomDescription legacy = new CustomDescription();
         legacy.setId("story-p1");
-        legacy.setDescripcionEs("El Loco David es un velero oceánico de acero construido en Dinamarca en 1996, concebido para navegación de larga distancia. Con sus 49 pies y más de 30 toneladas de desplazamiento, ofrece robustez, autonomía y capacidad para afrontar largas travesías oceánicas.");
+        legacy.setDescripcionEs("El corazón del proyecto es un Motiva 49 construido en Dinamarca en 1996. No fue elegido por lujo. Fue elegido por resistencia.");
         when(descRepo.findById("story-p1")).thenReturn(Optional.of(legacy));
 
         DataInitializer initializer = new DataInitializer(userRepo, encoder, descRepo);
@@ -242,5 +242,14 @@ class CorrectionsVerificationTest {
 
         // 5. Floating Vipps button points to QR tab
         assertTrue(translationsJs.contains("vippsBtn.href = '/donar?method=qr';"));
+
+        // 6. Bitacora brand protection & anti-loop Google Translate logic
+        String userBitacoraHtml = Files.readString(Path.of("src/main/resources/templates/user-bitacora.html"));
+        assertTrue(userBitacoraHtml.contains("class=\"font-bold text-xl tracking-wide text-white notranslate\" translate=\"no\">EL LOCO"));
+        assertTrue(userBitacoraHtml.contains("class=\"text-white text-2xl font-bold tracking-wider mb-2 notranslate\" translate=\"no\">EL LOCO"));
+        assertFalse(userBitacoraHtml.contains("changeLanguage(savedLang)"),
+                "user-bitacora.html should not call changeLanguage twice on load");
+        assertTrue(translationsJs.contains("applyCustomTranslations(lang, true)"));
+        assertTrue(translationsJs.contains("googtrans_reload_"));
     }
 }
