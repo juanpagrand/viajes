@@ -159,7 +159,7 @@ public class DataInitializer implements CommandLineRunner {
                 "Motiva 49 · Stålseilbåt for havseilas · Bygget i Danmark · 1996 · Norsk flagg");
             createDesc("story-p1", "Inicio", "Historia del navío - Párrafo 1",
                 "El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.",
-                "El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska",
+                "El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska.",
                 "El Loco David er en danskdesignet Motiva 49 med stålskrog. Vi gjør båten klar for havseilas. Målet er å seile via Grønland og forsøke å krysse Nordvestpassasjen fra øst til vest før vi fortsetter mot Alaska.");
             createDesc("cap-title", "Inicio", "Nombre del Capitán",
                 "ALBERTO SIERRA",

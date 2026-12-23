@@ -62,4 +62,10 @@ public class ViajeController {
     public String condicionesDonacion() {
         return "condiciones-donacion";
     }
+
+    @GetMapping("/calendario")
+    public String calendario(Model model) {
+        model.addAttribute("destinos", destinoRepository.findByActivoTrue());
+        return "calendario";
+    }
 }
