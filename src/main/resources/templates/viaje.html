@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Loco David | Expedición Ártica</title>
+    <title data-i18n="title-home">El Loco David Expedition – Rumbo al Paso del Noroeste</title>
     <script th:src="@{/js/tailwind.min.js}" src="/js/tailwind.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -30,7 +30,7 @@
                     <div
                         class="w-full h-full bg-background rounded-full flex items-center justify-center overflow-hidden">
                         <img th:src="@{/images/logo-locodavid.jpg}" class="w-full h-full object-cover rounded-full"
-                            alt="Logo">
+                            alt="El Loco David – ir al inicio" data-i18n-alt="logo-alt">
                     </div>
                 </div>
                 <div class="font-bold text-xl tracking-wide">EL LOCO <span class="text-primary font-light">DAVID</span>
@@ -40,7 +40,7 @@
             <!-- Navigation links for landing page -->
             <div class="hidden md:flex items-center gap-10 text-sm font-medium text-slate-300">
                 <a th:href="@{/sobre-nosotros}" class="hover:text-white transition-colors" data-i18n="nav-about">Sobre
-                    Nosotros</a>
+                    nosotros</a>
             </div>
 
             <div class="flex items-center gap-4">
@@ -48,7 +48,7 @@
                 <div class="relative group">
                     <button
                         class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors cursor-pointer text-sm font-medium py-2 pr-0 pl-2 focus:outline-none"
-                        id="lang-btn">
+                        id="lang-btn" aria-label="Elegir idioma" data-i18n-aria-label="lang-select-label">
                         <i data-lucide="globe" class="w-4 h-4 text-primaryLight"></i>
                         <span id="current-lang" class="font-bold tracking-wider">ES</span>
                         <i data-lucide="chevron-down"
@@ -71,7 +71,7 @@
 
                 <a th:href="@{/login}" class="btn-outline flex items-center gap-2 text-sm justify-center">
                     <i data-lucide="user" class="w-4 h-4"></i> <span data-i18n="login"
-                        class="hidden sm:inline">Acceder</span>
+                        class="hidden sm:inline">Iniciar sesión</span>
                 </a>
             </div>
         </div>
@@ -81,7 +81,7 @@
     <section
         class="relative w-full h-screen min-h-[700px] flex items-end overflow-hidden">
         <!-- VIDEO BACKGROUND (Absolute, full screen) -->
-        <video id="hero-bg-video" autoplay muted loop playsinline
+        <video id="hero-bg-video" autoplay muted loop playsinline aria-label="El Loco David navegando a vela" data-i18n-aria-label="hero-video-alt"
             class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0 opacity-80">
             <source th:src="@{/images/Nordover_Myk_Start_1080p.mp4}" src="/images/Nordover_Myk_Start_1080p.mp4" type="video/mp4">
         </video>
@@ -142,28 +142,25 @@
                 <a href="#barco"
                     id="hero-start-btn"
                     class="flex items-center justify-center gap-2 font-bold py-3.5 px-6 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:brightness-110 text-white text-base"
-                    style="background-color: #334155; box-shadow: 0 4px 15px rgba(0,0,0,0.3);"
-                    data-i18n="hero-btn">
+                    style="background-color: #334155; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
                     <i data-lucide="anchor" class="w-5 h-5"></i>
-                    Comenzar la aventura
+                    <span data-i18n="hero-btn">Comenzar la aventura</span>
                 </a>
                 <!-- Botón 2: PayPal -->
                 <a href="/donar?method=paypal"
                     id="hero-paypal-btn"
                     class="flex items-center justify-center gap-2 font-bold py-3.5 px-6 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:brightness-110 text-white text-base"
-                    style="background-color: #0070ba; box-shadow: 0 4px 15px rgba(0,112,186,0.4);"
-                    data-i18n="donate-float-paypal-btn">
+                    style="background-color: #0070ba; box-shadow: 0 4px 15px rgba(0,112,186,0.4);">
                     <i data-lucide="credit-card" class="w-5 h-5"></i>
-                    Støtt prosjektet med PayPal
+                    <span data-i18n="donate-float-paypal-btn">Apoyar el proyecto con PayPal</span>
                 </a>
                 <!-- Botón 3: Vipps -->
                 <a href="/donar?method=qr"
                     id="hero-vipps-btn"
                     class="flex items-center justify-center gap-2 font-bold py-3.5 px-6 rounded-2xl transition-all duration-300 hover:scale-[1.02] hover:brightness-110 text-white text-base"
-                    style="background-color: #ff5b24; box-shadow: 0 4px 15px rgba(255,91,36,0.4);"
-                    data-i18n="donate-float-btn">
+                    style="background-color: #ff5b24; box-shadow: 0 4px 15px rgba(255,91,36,0.4);">
                     <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-                    Støtt prosjektet med Vipps
+                    <span data-i18n="donate-float-btn">Apoyar el proyecto con Vipps</span>
                 </a>
             </div>
         </div>
@@ -182,7 +179,7 @@
                 <div class="flex justify-between items-center mb-6 relative z-10">
                     <h3 class="font-semibold text-sm tracking-widest text-slate-400 uppercase flex items-center gap-2">
                         <i data-lucide="navigation" class="w-4 h-4 text-primary"></i>
-                        <span data-i18n="route-title">Ruta actual</span>
+                        <span data-i18n="route-title">Posición actual</span>
                     </h3>
                     <div th:if="${rutaActiva != null}"
                         class="px-2 py-1 rounded bg-primary/20 text-primary text-[10px] font-bold tracking-wider border border-primary/30">
@@ -200,13 +197,13 @@
                     <div th:unless="${rutaActiva != null}"
                         class="absolute inset-0 w-full h-full flex flex-col items-center justify-center opacity-50 bg-slate-900">
                         <i data-lucide="anchor" class="w-12 h-12 text-slate-500 mb-2"></i>
-                        <span class="text-slate-400 text-sm font-mono tracking-widest text-center px-4" data-i18n="status-docked">ATRACADO EN PUERTO</span>
+                        <span class="text-slate-400 text-sm font-mono tracking-widest text-center px-4" data-i18n="status-docked">Amarrado en puerto</span>
                     </div>
                 </div>
 
                 <div class="mt-auto relative z-10">
                     <div class="flex justify-between text-xs text-slate-400 mb-3 font-medium">
-                        <span data-i18n="route-progress">Progreso de Travesía</span>
+                        <span data-i18n="route-progress">Avance de la expedición</span>
                         <span th:if="${rutaActiva != null}" class="text-primaryLight font-mono"
                             th:text="${latRuta} + '°N, ' + ${lngRuta} + '°E'">68.3°N, 14.2°E</span>
                     </div>
@@ -226,7 +223,7 @@
                 <div class="flex justify-between items-center mb-6">
                     <h3 class="font-semibold text-sm tracking-widest text-slate-400 uppercase flex items-center gap-2">
                         <i data-lucide="calendar-days" class="w-4 h-4 text-accent"></i>
-                        <span data-i18n="next-title">Próximas Salidas</span>
+                        <span data-i18n="next-title">Próximas travesías</span>
                     </h3>
                     <!-- Controles del Slider -->
                     <div class="flex gap-2" th:if="${destinos != null and destinos.size() > 1}">
@@ -251,7 +248,7 @@
                     <div th:if="${#lists.isEmpty(destinos)}"
                         class="w-full shrink-0 h-64 border border-dashed border-white/10 rounded-2xl flex flex-col items-center justify-center text-slate-500 snap-center">
                         <i data-lucide="map" class="w-8 h-8 mb-2 opacity-50"></i>
-                        <p class="text-sm" data-i18n="no-upcoming-departures">Próximamente anunciaremos nuestras próximas travesías.</p>
+                        <p class="text-sm" data-i18n="no-upcoming-departures">Publicaremos las fechas aquí en cuanto estén confirmadas.</p>
                     </div>
 
                     <!-- Viaje(s) Dinámico(s) -->
@@ -319,7 +316,7 @@
                     </div>
 
                     <div th:if="${#lists.isEmpty(bitacoras)}" class="p-3 text-center text-sm text-slate-400" data-i18n="log-empty">
-                        Próximamente compartiremos noticias y experiencias de la expedición.
+                        Pronto podrás seguir aquí los preparativos a bordo y leer nuestras historias de navegación.
                     </div>
                 </div>
             </div>
@@ -368,9 +365,9 @@
             <div class="mb-16">
                 <h2 class="text-3xl md:text-4xl font-bold text-[#1a3a5c] flex items-center gap-3 drop-shadow-md">
                     <i data-lucide="anchor" class="text-primary w-8 h-8"></i>
-                    <span data-i18n="story-title">El velero y su historia</span>
+                    <span data-i18n="story-title">El velero de la expedición</span>
                 </h2>
-                <p class="text-slate-400 mt-2 text-lg" data-i18n="story-subtitle">Conoce el corazón de nuestra expedición.</p>
+                <p class="text-slate-400 mt-2 text-lg" data-i18n="story-subtitle">Conoce el velero que estamos preparando para el Ártico.</p>
             </div>
 
             <div class="flex flex-col gap-8">
@@ -380,7 +377,7 @@
                     <div
                         class="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-lg group transition-all duration-500 hover:scale-110 hover:z-40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)] cursor-zoom-in">
                         <img th:src="@{/images/WhatsApp Image 2026-03-21 at 8.17.20 AM (3).jpeg}"
-                            alt="Velero blanco con franja azul navegando en aguas tranquilas, con una persona en la bañera y una costa boscosa al fondo."
+                            alt="Velero blanco con una franja azul en aguas tranquilas, con una persona en la bañera y una costa boscosa al fondo."
                             data-i18n-alt="ship-img-1-alt"
                             class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
                     </div>
@@ -388,7 +385,7 @@
                     <div
                         class="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-lg group transition-all duration-500 hover:scale-110 hover:z-40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)] cursor-zoom-in">
                         <img th:src="@{/images/fto.jpeg}"
-                            alt="Velero blanco con franjas azules amarrado en un puerto deportivo junto a otras embarcaciones, con una ladera boscosa detrás."
+                            alt="Velero blanco con franjas azules amarrado entre otras embarcaciones al pie de una colina boscosa."
                             data-i18n-alt="ship-img-2-alt"
                             class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
                     </div>
@@ -396,7 +393,7 @@
                     <div
                         class="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-lg group transition-all duration-500 hover:scale-110 hover:z-40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.8)] cursor-zoom-in">
                         <img th:src="@{/images/Captura de pantalla 2026-03-21 192859.png}"
-                            alt="Velero con las velas desplegadas navegando cerca de una costa rocosa, con el cielo parcialmente nublado."
+                            alt="Velero a toda vela junto a una costa rocosa bajo un cielo parcialmente nublado."
                             data-i18n-alt="ship-img-3-alt"
                             class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
                     </div>
@@ -405,12 +402,12 @@
                 <!-- Tarjeta de Historia de Ancho Completo -->
                 <div class="bento-box p-8 md:p-12 flex flex-col justify-center">
                     <h3 class="text-3xl md:text-4xl font-bold text-white mb-2" data-i18n="story-h3">EL LOCO DAVID</h3>
-                    <p class="text-accent font-mono text-sm mb-6 tracking-wider" data-i18n="story-specs">Motiva 49 · Velero oceánico de acero · Diseño danés · 1996 · Bandera noruega</p>
+                    <p class="text-accent font-mono text-sm mb-6 tracking-wider" data-i18n="story-specs">Motiva 49 · Velero oceánico con casco de acero · Diseño danés · 1996 · Bandera noruega</p>
                     <div class="space-y-4 text-slate-300 text-lg leading-relaxed">
-                        <p data-i18n="story-p1">El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.</p>
-                        <p data-i18n="story-p4">Asimismo, contemplamos como posibilidades futuras a explorar la colaboración en investigaciones y toma de datos científicos sobre el medio ambiente ártico.</p>
-                        <p data-i18n="story-p5">El Loco David es más que el velero de la expedición: es nuestro hogar, nuestra plataforma de trabajo y el medio que hará posible el viaje.</p>
-                        <p class="font-semibold text-white pt-2" data-i18n="story-quote">El barco no es el destino. Es lo que hace posible el viaje.</p>
+                        <p data-i18n="story-p1">Estamos preparando a El Loco David para navegar en alta mar. Revisamos la jarcia, probamos los equipos y adaptamos el velero para las largas travesías en aguas del norte.</p>
+                        <p data-i18n="story-p2">También estamos explorando la posibilidad de contribuir a la investigación mediante la recolección de datos ambientales en el Ártico.</p>
+                        <p data-i18n="story-p3">El Loco David es nuestro hogar y nuestro lugar de trabajo. A bordo trazamos la ruta, hacemos reparaciones y documentamos el viaje.</p>
+                        <p class="font-semibold text-white pt-2" data-i18n="story-quote">El velero no es el destino. Es lo que hace posible el viaje.</p>
                     </div>
                     <!-- Botón "Sobre nosotros" -->
                     <div class="flex justify-center mt-8">
@@ -437,7 +434,7 @@
                         <!-- Foto del capitán -->
                         <div
                             class="w-40 h-40 md:w-56 md:h-56 shrink-0 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_30px_rgba(0,200,150,0.15)] group">
-                            <img th:src="@{/images/capitan.jpeg}" alt="Alberto Sierra"
+                            <img th:src="@{/images/capitan.jpeg}" alt="Alberto Sierra, capitán de El Loco David" data-i18n-alt="captain-img-alt"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
                         </div>
                         <!-- Descripción -->
@@ -447,19 +444,12 @@
                             <p class="text-accent font-mono text-sm mb-6 tracking-wider" data-i18n="cap-role">Capitán y
                                 líder de la expedición</p>
                             <div class="space-y-4 text-slate-300 text-lg leading-relaxed">
-                                <p data-i18n="cap-p1">Colombiano y noruego, Alberto Sierra ha dedicado gran parte de
-                                    su vida al mar.</p>
-                                <p data-i18n="cap-p2">Su experiencia marítima comenzó en Colombia, donde prestó servicio en la Infantería
-                                    de Marina desde febrero de 1977 hasta finales de febrero de 1979, y continuó en la Marina Mercante internacional
-                                    (1981–1984). Durante su trayectoria como marino realizó nueve cruces del océano Atlántico y dos del Pacífico, a bordo de otros buques, no de El Loco David. También cuenta con años de
-                                    experiencia en navegación a vela y regatas en aguas europeas.</p>
-                                <p data-i18n="cap-p3">Hoy, como capitán del velero El Loco David, Alberto dirige los
-                                    preparativos de una expedición que conecta sus dos países y más de cuatro décadas de
-                                    vinculación con el mar.</p>
-                                <p data-i18n="cap-p4">El objetivo es navegar hacia Groenlandia y el Ártico canadiense,
-                                    intentar atravesar el Paso del Noroeste de este a oeste y continuar posteriormente hacia Alaska.</p>
-                                <p data-i18n="cap-p5" class="font-semibold text-white">Dos países. Una vida ligada al
-                                    mar. Una expedición.</p>
+                                <p data-i18n="cap-p1">Alberto Sierra es colombiano y noruego. El mar forma parte de su vida desde hace casi cinco décadas.</p>
+                                <p data-i18n="cap-p2">Desde febrero de 1977 hasta finales de febrero de 1979 prestó servicio en la Infantería de Marina de Colombia. De 1981 a 1984 navegó en la marina mercante internacional.</p>
+                                <p data-i18n="cap-p3">Alberto ha cruzado el Atlántico nueve veces a bordo de otras embarcaciones, ocho en buques mercantes y una en velero. También ha cruzado el Pacífico dos veces y tiene muchos años de experiencia en navegación a vela y regatas en aguas europeas.</p>
+                                <p data-i18n="cap-p4">Como capitán de El Loco David, hoy dirige los preparativos de una expedición que une a sus dos países, Colombia y Noruega.</p>
+                                <p data-i18n="cap-p5">El plan es navegar hasta Groenlandia y continuar hacia el Ártico canadiense. Desde allí, Alberto intentará atravesar el Paso del Noroeste de este a oeste antes de poner rumbo a Alaska.</p>
+                                <p data-i18n="cap-lema" class="font-semibold text-white">Dos países. Una vida ligada al mar. Una expedición.</p>
                             </div>
                         </div>
                     </div>
@@ -472,20 +462,17 @@
     <!-- FOOTER -->
     <footer class="w-full bg-[#1f2937] border-t border-white/10 py-16 mt-16 relative z-50">
         <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-10">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10">
                 <!-- Branding -->
-                <div class="text-center md:text-left">
+                <div class="text-center lg:text-left">
                     <h4 class="text-white text-2xl font-bold tracking-wider mb-2">EL LOCO <span
                             class="text-primary font-light">DAVID</span></h4>
-                    <p class="text-slate-400 mb-4" data-i18n="foot-desc">Expedición marítima polar</p>
-                    <div class="mb-6">
-                        <a th:href="@{/politicas}"
-                            class="text-xs text-slate-400 hover:text-white transition-colors border-b border-dashed border-slate-500 hover:border-white"
-                            data-i18n="foot-policies">Información legal y política de privacidad</a>
-                    </div>
+                    <p class="text-slate-400 mb-2" data-i18n="foot-desc">Expedición polar a vela</p>
+                    <p class="text-xs text-slate-400 mb-6" data-i18n="foot-credits">© El Loco David AS</p>
                     <!-- Redes Sociales -->
-                    <div class="flex items-center justify-center md:justify-start gap-4">
+                    <div class="flex items-center justify-center lg:justify-start gap-4">
                         <a href="https://www.instagram.com/ellocodavidexpeditions?igsh=NDJra2UzOHU3Ymhq" target="_blank"
+                            aria-label="Instagram" title="Instagram"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-pink-500/20 flex items-center justify-center text-slate-400 hover:text-pink-400 transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -496,6 +483,7 @@
                             </svg>
                         </a>
                         <a href="https://www.tiktok.com/@elcolombonoruego" target="_blank"
+                            aria-label="TikTok" title="TikTok"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-zinc-700/50 flex items-center justify-center text-slate-400 hover:text-white transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -507,25 +495,34 @@
                 </div>
 
                 <!-- Contacto Estilo Bento -->
-                <div
-                    class="flex flex-col sm:flex-row items-center gap-8 md:gap-12 bg-[#0f172a]/50 px-10 py-6 rounded-3xl border border-white/5 shadow-inner">
-                    <div class="text-center">
-                        <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-2"
-                            data-i18n="foot-contact">Contacto</div>
-                        <div class="text-white font-medium flex items-center justify-center gap-3 text-lg">
-                            <i data-lucide="phone" class="w-5 h-5 text-primary"></i> +47 907 06 318
+                <div class="flex flex-col gap-6 bg-[#0f172a]/50 px-8 py-6 rounded-3xl border border-white/5 shadow-inner max-w-2xl w-full lg:w-auto">
+                    <div class="text-[11px] text-primaryLight font-mono tracking-widest uppercase text-center lg:text-left"
+                        data-i18n="foot-contact">Contacto</div>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 md:gap-10">
+                        <div class="text-center sm:text-left">
+                            <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-1"
+                                data-i18n="foot-phone">Teléfono</div>
+                            <a href="tel:+4790706318" class="text-white hover:text-primaryLight transition-colors font-medium flex items-center justify-center sm:justify-start gap-2.5 text-base sm:text-lg whitespace-nowrap">
+                                <i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i> +47 907 06 318
+                            </a>
+                        </div>
+                        <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+                        <div class="block sm:hidden h-px w-24 bg-white/10"></div>
+                        <div class="text-center sm:text-left">
+                            <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-1"
+                                data-i18n="foot-email">Correo electrónico</div>
+                            <a href="mailto:alberto@ellocodavid.com" class="text-white hover:text-primaryLight transition-colors font-medium flex items-center justify-center sm:justify-start gap-2.5 text-base sm:text-lg">
+                                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0"></i> alberto@ellocodavid.com
+                            </a>
                         </div>
                     </div>
-                    <!-- Divisor -->
-                    <div class="hidden sm:block w-px h-12 bg-white/10"></div>
-                    <div class="block sm:hidden h-px w-24 bg-white/10"></div>
-                    <div class="text-center">
-                        <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-2"
-                            data-i18n="foot-email">Correo electrónico
-                        </div>
-                        <div class="text-white font-medium flex items-center justify-center gap-3 text-lg">
-                            <i data-lucide="mail" class="w-5 h-5 text-accent"></i> alberto@ellocodavid.com
-                        </div>
+                    <div class="pt-4 border-t border-white/10 text-center lg:text-left space-y-2">
+                        <div class="text-xs font-semibold text-white uppercase tracking-wider"
+                            data-i18n="contact-press-title">Prensa y patrocinadores</div>
+                        <p class="text-xs text-slate-300 leading-relaxed" data-i18n="contact-press-desc">¿Quieres solicitar una entrevista, pedir fotografías o hablar sobre una posible colaboración? Escríbele directamente a Alberto Sierra. No necesitas registrarte.</p>
+                        <a href="mailto:alberto@ellocodavid.com"
+                            class="inline-flex items-center gap-2 text-xs font-semibold text-primaryLight hover:text-white underline transition-colors"
+                            data-i18n="contact-press-btn">Escribirle a Alberto</a>
                     </div>
                 </div>
             </div>
@@ -534,29 +531,23 @@
             <div class="w-full h-px bg-white/10"></div>
 
             <!-- Disclaimer -->
-            <div class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed text-left sm:text-justify space-y-4 max-w-7xl">
-                <p class="text-slate-200" data-i18n="foot-disclaimer-text-1">Nos esforzamos por mantener toda la información publicada en este
-                    sitio web actualizada y precisa. Sin embargo, los planes de navegación, rutas, fechas, itinerarios,
-                    actividades, disponibilidad de productos o servicios y demás contenidos pueden modificarse sin
-                    previo aviso debido a condiciones meteorológicas, factores técnicos, operativos, de seguridad o
-                    cualquier otra circunstancia fuera de nuestro control.</p>
-                <p class="text-slate-300" data-i18n="foot-disclaimer-text-2">Aunque procuramos ofrecer información confiable, no garantizamos
-                    que el contenido esté siempre completo, actualizado o libre de errores. El Loco David Expedition se
-                    reserva el derecho de modificar, actualizar o eliminar cualquier información del sitio web en
-                    cualquier momento y sin previo aviso.</p>
-                <p class="font-normal text-slate-200" data-i18n="foot-disclaimer-text-3">El uso de este sitio web
-                    implica la aceptación de nuestros <a href="/politicas"
-                        class="text-primaryLight hover:text-white underline font-medium transition-colors">Términos y
-                        Condiciones</a>, así como de nuestra <a href="/politicas"
-                        class="text-primaryLight hover:text-white underline font-medium transition-colors">Política de
-                        Privacidad</a>.</p>
-                <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+            <div class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed text-left space-y-3 max-w-7xl">
+                <p class="text-slate-200" data-i18n="foot-disclaimer-text-1">Procuramos mantener el sitio actualizado. El tiempo, el hielo, los problemas técnicos y las condiciones de seguridad pueden obligarnos a cambiar rutas, fechas, actividades y servicios con poca antelación.</p>
+                <p class="text-slate-300" data-i18n="foot-disclaimer-text-2">La información puede contener errores o estar incompleta. El Loco David Expedition podrá actualizar o retirar contenidos sin previo aviso.</p>
+                <p class="font-normal text-slate-200" data-i18n="foot-disclaimer-text-3">Al usar este sitio, aceptas nuestras condiciones de uso. En la política de privacidad explicamos cómo tratamos los datos personales.</p>
+                <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm">
                     <a href="/politicas" class="text-slate-300 hover:text-white underline font-medium transition-colors"
-                        data-i18n="foot-policies">Información Legal y Política de Privacidad</a>
+                        data-i18n="foot-policies">Información legal y privacidad</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#condiciones-uso" class="text-slate-300 hover:text-white underline transition-colors"
+                        data-i18n="foot-terms">Condiciones de uso</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#privacidad" class="text-slate-300 hover:text-white underline transition-colors"
+                        data-i18n="foot-privacy">Política de privacidad</a>
                     <span class="text-slate-500">|</span>
                     <a href="/politicas#condiciones-vipps"
                         class="text-primaryLight hover:text-white underline font-medium transition-colors"
-                        data-i18n="foot-donation-terms">Condiciones de Donación (Vipps)</a>
+                        data-i18n="foot-donation-terms">Condiciones de los aportes por Vipps y PayPal</a>
                 </div>
             </div>
         </div>

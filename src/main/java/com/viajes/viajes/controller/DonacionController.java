@@ -48,7 +48,8 @@ public class DonacionController {
         String effectiveBaseUrl = resolveBaseUrl(request);
 
         if (amount < 1 || amount > 100000) {
-            model.addAttribute("error", "Monto no válido");
+            model.addAttribute("error", "Elige un monto o escribe una cantidad mayor que cero.");
+            model.addAttribute("errorKey", "donar-validation-amount");
             model.addAttribute("selectedMethod", paymentMethod);
             addBackUrlToModel(model);
             return "donar";
@@ -78,7 +79,7 @@ public class DonacionController {
                 System.err.println("Error al iniciar pago con PayPal: " + e.getMessage());
                 donacion.setEstado("FALLIDA");
                 donacionRepository.save(donacion);
-                model.addAttribute("error", "Error al iniciar el pago con PayPal");
+                model.addAttribute("error", "No pudimos iniciar el pago con PayPal. Vuelve a intentarlo o contáctanos.");
                 model.addAttribute("errorKey", "donar-paypal-error");
                 model.addAttribute("selectedMethod", paymentMethod);
                 addBackUrlToModel(model);

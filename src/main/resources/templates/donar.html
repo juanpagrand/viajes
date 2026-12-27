@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apoyo al proyecto - El Loco David</title>
+    <title data-i18n="title-donate">Apoya el proyecto – El Loco David</title>
     <script th:src="@{/js/tailwind.min.js}" src="/js/tailwind.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -25,7 +25,7 @@
             <div>
                 <a th:href="${backUrl != null ? backUrl : '/'}"
                    class="text-slate-300 hover:text-white transition-colors flex items-center gap-2">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Volver
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> <span data-i18n="Volver">Volver</span>
                 </a>
             </div>
 
@@ -34,7 +34,7 @@
                 <div
                     class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center p-0.5 shadow-lg shadow-primary/20">
                     <div class="w-full h-full bg-background rounded-full flex items-center justify-center overflow-hidden">
-                        <img th:src="@{/images/logo-locodavid.jpg}" class="w-full h-full object-cover rounded-full" alt="Logo">
+                        <img th:src="@{/images/logo-locodavid.jpg}" class="w-full h-full object-cover rounded-full" alt="El Loco David – ir al inicio" data-i18n-alt="logo-alt">
                     </div>
                 </div>
                 <div class="font-bold text-xl tracking-wide text-white">EL LOCO <span
@@ -45,7 +45,7 @@
             <div class="relative group" id="lang-dropdown-container">
                 <button
                     class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors cursor-pointer text-sm font-medium py-2 pr-0 pl-2 focus:outline-none"
-                    id="lang-btn">
+                    id="lang-btn" aria-label="Elegir idioma" data-i18n-aria-label="lang-select-label">
                     <i data-lucide="globe" class="w-4 h-4 text-primaryLight"></i>
                     <span id="current-lang" class="font-bold tracking-wider">ES</span>
                     <i data-lucide="chevron-down"
@@ -75,24 +75,35 @@
                     <i id="top-icon-paypal" data-lucide="credit-card" class="w-8 h-8 hidden"></i>
                     <i id="top-icon-qr" data-lucide="qr-code" class="w-8 h-8 hidden"></i>
                 </div>
-                <h1 class="text-4xl font-bold text-slate-800 mb-3 uppercase" data-i18n="donar-title">APOYA EL PROYECTO</h1>
+                <h1 class="text-4xl font-bold text-slate-800 mb-3" data-i18n="donar-title">Ayúdanos a preparar la travesía</h1>
                 <p class="text-slate-600 font-medium leading-relaxed" data-i18n="donar-desc">
-                    El Loco David Expedition es un proyecto marítimo independiente que actualmente se encuentra en una etapa de preparación del velero, navegación y desarrollo de las capacidades necesarias para futuras travesías oceánicas.
+                    Tu aporte nos ayuda a mantener a El Loco David, mejorar los equipos de seguridad y documentar el viaje, desde los primeros preparativos en puerto hasta la vida en alta mar.
                 </p>
+                <p class="text-sm text-slate-600 mt-2" data-i18n="donar-clarification">Los aportes son voluntarios y no dan derecho a un lugar a bordo.</p>
+            </div>
+
+            <div th:if="${param.cancelled != null or param.cancel != null}" class="bg-amber-500/10 border border-amber-500/30 text-amber-800 px-4 py-3 rounded-xl mb-6 flex items-center gap-3 text-sm">
+                <i data-lucide="x-circle" class="w-5 h-5 shrink-0"></i>
+                <p data-i18n="donar-status-cancelled">Se canceló el pago.</p>
+            </div>
+            <div th:if="${param.pending}" class="bg-blue-500/10 border border-blue-500/30 text-blue-800 px-4 py-3 rounded-xl mb-6 flex items-center gap-3 text-sm">
+                <i data-lucide="clock" class="w-5 h-5 shrink-0"></i>
+                <p data-i18n="donar-status-pending">Estamos esperando la confirmación. Revisa el estado del pago antes de volver a intentarlo.</p>
             </div>
 
             <div class="bento-box p-8 border-t-4 border-t-[#ff5b24]">
                 <div th:if="${error != null}" class="mb-6 p-4 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-sm flex items-start gap-3">
                     <i data-lucide="alert-circle" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
-                    <span th:text="${error}" th:attr="data-i18n=${errorKey}">Error al procesar el pago</span>
+                    <span th:text="${error}" th:attr="data-i18n=${errorKey}">No pudimos iniciar el pago con PayPal. Vuelve a intentarlo o contáctanos.</span>
                 </div>
-                <form th:action="@{/donar/procesar}" method="post" class="space-y-6">
+                <form id="donar-form" th:action="@{/donar/procesar}" method="post" class="space-y-6">
                     <!-- Tabs de Métodos de Pago -->
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 text-center mb-3" data-i18n="donar-select-method">Elige un medio de pago</p>
                     <div class="flex border-b border-white/10 mb-6">
-                        <button type="button" id="tab-qr" onclick="selectMethod('qr')" class="flex-1 py-3.5 text-center font-bold text-sm border-b-2 border-[#ff5b24] text-white transition-all focus:outline-none">
+                        <button type="button" id="tab-qr" onclick="selectMethod('qr')" class="flex-1 py-3.5 text-center font-bold text-sm border-b-2 border-[#ff5b24] text-white transition-all focus:outline-none" data-i18n="donar-tab-qr">
                             Vipps (QR)
                         </button>
-                        <button type="button" id="tab-paypal" onclick="selectMethod('paypal')" class="flex-1 py-3.5 text-center font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-white transition-all focus:outline-none">
+                        <button type="button" id="tab-paypal" onclick="selectMethod('paypal')" class="flex-1 py-3.5 text-center font-bold text-sm border-b-2 border-transparent text-slate-400 hover:text-white transition-all focus:outline-none" data-i18n="donar-tab-paypal">
                             PayPal (USD)
                         </button>
                     </div>
@@ -103,24 +114,24 @@
 
                     <!-- Sección de montos PayPal -->
                     <div id="section-amount-paypal" class="space-y-4 hidden">
-                        <label class="block text-sm font-medium text-slate-300 mb-4 text-center" data-i18n="donar-select-amount-paypal">Selecciona una cantidad para apoyar al proyecto (USD)</label>
+                        <label class="block text-sm font-medium text-slate-300 mb-4 text-center" data-i18n="donar-select-amount-paypal">Elige un monto en dólares estadounidenses (USD)</label>
                         <div class="grid grid-cols-3 gap-4">
                             <label class="cursor-pointer">
                                 <input type="radio" name="amount_paypal" value="10" class="peer sr-only">
-                                <div class="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-center text-white font-bold transition-all peer-checked:bg-[#0070ba] peer-checked:border-[#0070ba] peer-checked:shadow-lg peer-checked:shadow-[#0070ba]/30 hover:border-white/30">
-                                    $10
+                                <div class="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-center text-white font-bold transition-all peer-checked:bg-[#0070ba] peer-checked:border-[#0070ba] peer-checked:shadow-lg peer-checked:shadow-[#0070ba]/30 hover:border-white/30" data-i18n="donar-opt-10">
+                                    10 USD
                                 </div>
                             </label>
                             <label class="cursor-pointer">
                                 <input type="radio" name="amount_paypal" value="50" class="peer sr-only">
-                                <div class="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-center text-white font-bold transition-all peer-checked:bg-[#0070ba] peer-checked:border-[#0070ba] peer-checked:shadow-lg peer-checked:shadow-[#0070ba]/30 hover:border-white/30">
-                                    $50
+                                <div class="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-center text-white font-bold transition-all peer-checked:bg-[#0070ba] peer-checked:border-[#0070ba] peer-checked:shadow-lg peer-checked:shadow-[#0070ba]/30 hover:border-white/30" data-i18n="donar-opt-50">
+                                    50 USD
                                 </div>
                             </label>
                             <label class="cursor-pointer">
                                 <input type="radio" name="amount_paypal" value="100" class="peer sr-only">
-                                <div class="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-center text-white font-bold transition-all peer-checked:bg-[#0070ba] peer-checked:border-[#0070ba] peer-checked:shadow-lg peer-checked:shadow-[#0070ba]/30 hover:border-white/30">
-                                    $100
+                                <div class="px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-center text-white font-bold transition-all peer-checked:bg-[#0070ba] peer-checked:border-[#0070ba] peer-checked:shadow-lg peer-checked:shadow-[#0070ba]/30 hover:border-white/30" data-i18n="donar-opt-100">
+                                    100 USD
                                 </div>
                             </label>
                         </div>
@@ -129,14 +140,14 @@
                     <!-- Sección Código QR -->
                     <div id="section-qr" class="space-y-6 hidden text-center py-2">
                         <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
-                            <p class="text-sm font-medium text-slate-200 mb-4" data-i18n="donar-qr-instructions">
-                                Escanea este código QR desde tu app de Vipps para realizar tu aporte:
+                            <p class="text-base font-bold text-white mb-4" data-i18n="donar-qr-title">
+                                Apoyar el proyecto con Vipps
                             </p>
                             <div class="inline-block p-4 bg-white rounded-3xl shadow-2xl shadow-black/50 border border-white/20 transform transition-transform hover:scale-105 duration-300">
-                                <img th:src="@{/images/vipps-qr.png}" src="/images/vipps-qr.png" alt="Vipps QR" class="w-56 h-56 md:w-64 md:h-64 object-contain rounded-xl">
+                                <img th:src="@{/images/vipps-qr.png}" src="/images/vipps-qr.png" alt="Código QR de Vipps para hacer un aporte a El Loco David AS" data-i18n-alt="donar-qr-alt" class="w-56 h-56 md:w-64 md:h-64 object-contain rounded-xl">
                             </div>
-                            <p class="text-xs text-slate-400 mt-4 leading-relaxed max-w-xs mx-auto" data-i18n="donar-qr-tip">
-                                Abre Vipps en tu teléfono celular, selecciona la opción de escanear y apunta a este código.
+                            <p class="text-xs text-slate-300 mt-4 leading-relaxed max-w-xs mx-auto" data-i18n="donar-qr-tip">
+                                Abre Vipps, elige la opción de escanear y apunta la cámara al código QR.
                             </p>
                         </div>
                     </div>
@@ -146,22 +157,27 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <span id="currency-symbol" class="text-slate-400 font-bold">kr</span>
                         </div>
-                        <input type="number" name="custom_amount" placeholder="Otra cantidad..." data-i18n="donar-other-amount" min="1" step="1"
+                        <input type="number" name="custom_amount" placeholder="Otro monto" data-i18n="donar-other-amount" min="1" step="1"
                             class="w-full input-dark pl-12 pr-4 py-3 rounded-xl text-white placeholder-slate-500 border border-white/10 focus:border-[#ff5b24] focus:ring-1 focus:ring-[#ff5b24] transition-colors">
+                    </div>
+
+                    <!-- Alerta de validación cliente (E19) -->
+                    <div id="donar-validation-alert" class="hidden bg-red-500/10 border border-red-500/30 text-red-300 px-4 py-3 rounded-xl flex items-center gap-3 text-sm">
+                        <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+                        <p data-i18n="donar-validation-amount">Elige un monto o escribe una cantidad mayor que cero.</p>
                     </div>
 
                     <div id="container-info-box" class="bg-surfaceLight p-4 rounded-xl border border-white/5 flex gap-3 items-start mt-8">
                         <i data-lucide="info" class="w-5 h-5 text-slate-400 shrink-0 mt-0.5"></i>
-                        <p class="text-xs text-slate-400 leading-relaxed" data-i18n="donar-vipps-info">
-                            Serás redirigido de forma segura a Vipps para completar tu pago. Vipps es el método de pago
-                            más popular de Noruega.
+                        <p id="donar-info-text" class="text-xs text-slate-400 leading-relaxed" data-i18n="donar-paypal-info">
+                            Te llevaremos a PayPal para que elijas entre las formas de pago disponibles y completes tu aporte.
                         </p>
                     </div>
 
                     <div id="container-submit-btn">
                         <button type="submit"
                             class="w-full bg-[#ff5b24] hover:bg-[#ff5b24]/90 text-white font-bold py-4 rounded-xl text-lg shadow-lg shadow-[#ff5b24]/30 transition-all flex items-center justify-center gap-3">
-                            <span data-i18n="donar-submit">Apoyo al proyecto</span> <i data-lucide="external-link"
+                            <span id="donar-submit-text" data-i18n="donar-paypal-submit">Continuar a PayPal</span> <i data-lucide="external-link"
                                 class="w-5 h-5"></i>
                         </button>
                     </div>
@@ -185,20 +201,17 @@
             <!-- FOOTER -->
     <footer class="w-full bg-[#1f2937] border-t border-white/10 py-16 mt-16 relative z-50">
         <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-10">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10">
                 <!-- Branding -->
-                <div class="text-center md:text-left">
+                <div class="text-center lg:text-left">
                     <h4 class="text-white text-2xl font-bold tracking-wider mb-2">EL LOCO <span
                             class="text-primary font-light">DAVID</span></h4>
-                    <p class="text-slate-400 mb-4" data-i18n="foot-desc">Expedición Marítima Polar</p>
-                    <div class="mb-6">
-                        <a th:href="@{/politicas}"
-                            class="text-xs text-slate-400 hover:text-white transition-colors border-b border-dashed border-slate-500 hover:border-white"
-                            data-i18n="foot-policies">Información Legal y Política de Privacidad</a>
-                    </div>
+                    <p class="text-slate-400 mb-2" data-i18n="foot-desc">Expedición polar a vela</p>
+                    <p class="text-xs text-slate-400 mb-6" data-i18n="foot-credits">© El Loco David AS</p>
                     <!-- Redes Sociales -->
-                    <div class="flex items-center justify-center md:justify-start gap-4">
+                    <div class="flex items-center justify-center lg:justify-start gap-4">
                         <a href="https://www.instagram.com/ellocodavidexpeditions?igsh=NDJra2UzOHU3Ymhq" target="_blank"
+                            aria-label="Instagram" title="Instagram"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-pink-500/20 flex items-center justify-center text-slate-400 hover:text-pink-400 transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -208,6 +221,7 @@
                             </svg>
                         </a>
                         <a href="https://facebook.com" target="_blank"
+                            aria-label="Facebook" title="Facebook"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-blue-500/20 flex items-center justify-center text-slate-400 hover:text-blue-400 transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -215,6 +229,7 @@
                             </svg>
                         </a>
                         <a href="https://www.tiktok.com/@elcolombonoruego" target="_blank"
+                            aria-label="TikTok" title="TikTok"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-zinc-700/50 flex items-center justify-center text-slate-400 hover:text-white transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -225,25 +240,34 @@
                 </div>
 
                 <!-- Contacto Estilo Bento -->
-                <div
-                    class="flex flex-col sm:flex-row items-center gap-8 md:gap-12 bg-[#0f172a]/50 px-10 py-6 rounded-3xl border border-white/5 shadow-inner">
-                    <div class="text-center">
-                        <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-2"
-                            data-i18n="foot-contact">Contáctanos</div>
-                        <div class="text-white font-medium flex items-center justify-center gap-3 text-lg">
-                            <i data-lucide="phone" class="w-5 h-5 text-primary"></i> +47 907 06 318
+                <div class="flex flex-col gap-6 bg-[#0f172a]/50 px-8 py-6 rounded-3xl border border-white/5 shadow-inner max-w-2xl w-full lg:w-auto">
+                    <div class="text-[11px] text-primaryLight font-mono tracking-widest uppercase text-center lg:text-left"
+                        data-i18n="foot-contact">Contacto</div>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 md:gap-10">
+                        <div class="text-center sm:text-left">
+                            <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-1"
+                                data-i18n="foot-phone">Teléfono</div>
+                            <a href="tel:+4790706318" class="text-white hover:text-primaryLight transition-colors font-medium flex items-center justify-center sm:justify-start gap-2.5 text-base sm:text-lg whitespace-nowrap">
+                                <i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i> +47 907 06 318
+                            </a>
+                        </div>
+                        <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+                        <div class="block sm:hidden h-px w-24 bg-white/10"></div>
+                        <div class="text-center sm:text-left">
+                            <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-1"
+                                data-i18n="foot-email">Correo electrónico</div>
+                            <a href="mailto:alberto@ellocodavid.com" class="text-white hover:text-primaryLight transition-colors font-medium flex items-center justify-center sm:justify-start gap-2.5 text-base sm:text-lg">
+                                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0"></i> alberto@ellocodavid.com
+                            </a>
                         </div>
                     </div>
-                    <!-- Divisor -->
-                    <div class="hidden sm:block w-px h-12 bg-white/10"></div>
-                    <div class="block sm:hidden h-px w-24 bg-white/10"></div>
-                    <div class="text-center">
-                        <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-2"
-                            data-i18n="foot-email">Correo Electrónico
-                        </div>
-                        <div class="text-white font-medium flex items-center justify-center gap-3 text-lg">
-                            <i data-lucide="mail" class="w-5 h-5 text-accent"></i> alberto@ellocodavid.com
-                        </div>
+                    <div class="pt-4 border-t border-white/10 text-center lg:text-left space-y-2">
+                        <div class="text-xs font-semibold text-white uppercase tracking-wider"
+                            data-i18n="contact-press-title">Prensa y patrocinadores</div>
+                        <p class="text-xs text-slate-300 leading-relaxed" data-i18n="contact-press-desc">¿Quieres solicitar una entrevista, pedir fotografías o hablar sobre una posible colaboración? Escríbele directamente a Alberto Sierra. No necesitas registrarte.</p>
+                        <a href="mailto:alberto@ellocodavid.com"
+                            class="inline-flex items-center gap-2 text-xs font-semibold text-primaryLight hover:text-white underline transition-colors"
+                            data-i18n="contact-press-btn">Escribirle a Alberto</a>
                     </div>
                 </div>
             </div>
@@ -252,14 +276,18 @@
             <div class="w-full h-px bg-white/10"></div>
 
             <!-- Disclaimer -->
-            <div class="text-[11px] text-slate-400/70 leading-relaxed text-justify space-y-3 max-w-7xl">
-                <p data-i18n="foot-disclaimer-text-1">Nos esforzamos por mantener toda la información publicada en este sitio web actualizada y precisa. Sin embargo, los planes de navegación, rutas, fechas, itinerarios, actividades, disponibilidad de productos o servicios y demás contenidos pueden modificarse sin previo aviso debido a condiciones meteorológicas, factores técnicos, operativos, de seguridad o cualquier otra circunstancia fuera de nuestro control.</p>
-                <p data-i18n="foot-disclaimer-text-2">Aunque procuramos ofrecer información confiable, no garantizamos que el contenido esté siempre completo, actualizado o libre de errores. El Loco David Expedition se reserva el derecho de modificar, actualizar o eliminar cualquier información del sitio web en cualquier momento y sin previo aviso.</p>
-                <p class="font-medium text-slate-300/90" data-i18n="foot-disclaimer-text-3">El uso de este sitio web implica la aceptación de nuestros <a href="/politicas" class="text-primaryLight hover:text-white underline transition-colors">Términos y Condiciones</a>, así como de nuestra <a href="/politicas" class="text-primaryLight hover:text-white underline transition-colors">Política de Privacidad</a>.</p>
-                <div class="mt-4 pt-4 border-t border-white/5 flex flex-wrap gap-4 text-xs">
-                    <a href="/politicas" class="text-slate-400 hover:text-white underline transition-colors" data-i18n="foot-policies">Información Legal y Política de Privacidad</a>
-                    <span class="text-slate-600">|</span>
-                    <a href="/politicas#condiciones-vipps" class="text-primaryLight hover:text-white underline transition-colors font-medium" data-i18n="foot-donation-terms">Condiciones de Donación (Vipps)</a>
+            <div class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed text-left space-y-3 max-w-7xl">
+                <p class="text-slate-200" data-i18n="foot-disclaimer-text-1">Procuramos mantener el sitio actualizado. El tiempo, el hielo, los problemas técnicos y las condiciones de seguridad pueden obligarnos a cambiar rutas, fechas, actividades y servicios con poca antelación.</p>
+                <p class="text-slate-300" data-i18n="foot-disclaimer-text-2">La información puede contener errores o estar incompleta. El Loco David Expedition podrá actualizar o retirar contenidos sin previo aviso.</p>
+                <p class="font-normal text-slate-200" data-i18n="foot-disclaimer-text-3">Al usar este sitio, aceptas nuestras condiciones de uso. En la política de privacidad explicamos cómo tratamos los datos personales.</p>
+                <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm">
+                    <a href="/politicas" class="text-slate-300 hover:text-white underline font-medium transition-colors" data-i18n="foot-policies">Información legal y privacidad</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#condiciones-uso" class="text-slate-300 hover:text-white underline transition-colors" data-i18n="foot-terms">Condiciones de uso</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#privacidad" class="text-slate-300 hover:text-white underline transition-colors" data-i18n="foot-privacy">Política de privacidad</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#condiciones-vipps" class="text-primaryLight hover:text-white underline font-medium transition-colors" data-i18n="foot-donation-terms">Condiciones de los aportes por Vipps y PayPal</a>
                 </div>
             </div>
         </div>
@@ -307,9 +335,11 @@
         const infoBox = document.getElementById('container-info-box');
         const submitContainer = document.getElementById('container-submit-btn');
         
-        const infoText = document.querySelector('[data-i18n="donar-vipps-info"]');
+        const infoText = document.getElementById('donar-info-text');
         const submitBtn = document.querySelector('button[type="submit"]');
-        const submitText = document.querySelector('[data-i18n="donar-submit"]');
+        const submitText = document.getElementById('donar-submit-text');
+        const donarForm = document.getElementById('donar-form');
+        const validationAlert = document.getElementById('donar-validation-alert');
 
         function updateFinalAmount() {
             const method = paymentMethodInput.value;
@@ -400,7 +430,23 @@
                 bentoBox.classList.remove('border-t-[#0070ba]');
                 bentoBox.classList.add('border-t-[#ff5b24]');
             }
+            if (validationAlert) validationAlert.classList.add('hidden');
             updateFinalAmount();
+        }
+
+        if (donarForm) {
+            donarForm.addEventListener('submit', (e) => {
+                updateFinalAmount();
+                if (paymentMethodInput.value !== 'qr') {
+                    const val = parseFloat(amountFinal.value);
+                    if (!val || isNaN(val) || val <= 0) {
+                        e.preventDefault();
+                        if (validationAlert) validationAlert.classList.remove('hidden');
+                    } else if (validationAlert) {
+                        validationAlert.classList.add('hidden');
+                    }
+                }
+            });
         }
 
         // Event Listeners para Radios PayPal

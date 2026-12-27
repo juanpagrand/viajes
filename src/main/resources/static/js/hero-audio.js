@@ -32,10 +32,32 @@
             return video.volume < 0.5 ? 'volume-1' : 'volume-2';
         }
 
+        function getAudioLabelKey() {
+            return (video.muted || video.volume === 0) ? 'audio-unmute' : 'audio-mute';
+        }
+
+        function updateAudioLabels() {
+            const key = getAudioLabelKey();
+            const lang = localStorage.getItem('preferred-language') || document.documentElement.lang || 'es';
+            const fallback = key === 'audio-unmute' ? 'Activar sonido' : 'Silenciar';
+            const text = (typeof translations !== 'undefined' && translations[lang] && translations[lang][key])
+                ? translations[lang][key]
+                : fallback;
+            muteBtn.setAttribute('data-i18n-aria-label', key);
+            muteBtn.setAttribute('data-i18n-title', key);
+            muteBtn.setAttribute('aria-label', text);
+            muteBtn.setAttribute('title', text);
+            toggleBtn.setAttribute('data-i18n-aria-label', key);
+            toggleBtn.setAttribute('data-i18n-title', key);
+            toggleBtn.setAttribute('aria-label', text);
+            toggleBtn.setAttribute('title', text);
+        }
+
         function renderIcons() {
             const iconName = getIconName();
             iconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5"></i>`;
             panelIconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4"></i>`;
+            updateAudioLabels();
             if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
                 lucide.createIcons();
             }
