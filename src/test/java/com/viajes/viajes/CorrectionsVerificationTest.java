@@ -103,7 +103,24 @@ class CorrectionsVerificationTest {
                 .andExpect(content().string(containsString(
                         "El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.")))
                 .andExpect(content().string(containsString("1977–1978")))
-                .andExpect(content().string(containsString("href=\"/donar?method=qr\"")));
+                .andExpect(content().string(containsString("href=\"/donar?method=qr\"")))
+                .andExpect(content().string(containsString("/images/Nordover_Myk_Start_1080p.mp4")))
+                .andExpect(content().string(not(containsString("nuevo-barco.mp4"))))
+                .andExpect(content().string(containsString("id=\"hero-audio-toggle\"")))
+                .andExpect(content().string(containsString("id=\"hero-volume-slider\"")))
+                .andExpect(content().string(containsString("/js/hero-audio.js")));
+    }
+
+    @Test
+    void userDashboardAndStaticAssetsUseNordoverVideoWithAudioControls() throws Exception {
+        String userDashboardHtml = Files.readString(Path.of("src/main/resources/templates/user-dashboard.html"));
+        assertTrue(userDashboardHtml.contains("/images/Nordover_Myk_Start_1080p.mp4"));
+        assertFalse(userDashboardHtml.contains("nuevo-barco.mp4"));
+        assertTrue(userDashboardHtml.contains("id=\"hero-audio-toggle\""));
+        assertTrue(userDashboardHtml.contains("id=\"hero-volume-slider\""));
+        assertTrue(userDashboardHtml.contains("/js/hero-audio.js"));
+        assertTrue(Files.exists(Path.of("src/main/resources/static/images/Nordover_Myk_Start_1080p.mp4")));
+        assertTrue(Files.exists(Path.of("src/main/resources/static/js/hero-audio.js")));
     }
 
     @Test

@@ -81,10 +81,34 @@
     <section
         class="relative w-full h-screen min-h-[700px] flex items-end overflow-hidden">
         <!-- VIDEO BACKGROUND (Absolute, full screen) -->
-        <video autoplay muted loop playsinline
+        <video id="hero-bg-video" autoplay muted loop playsinline
             class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-0 opacity-80">
-            <source th:src="@{/images/nuevo-barco.mp4}" src="/images/nuevo-barco.mp4" type="video/mp4">
+            <source th:src="@{/images/Nordover_Myk_Start_1080p.mp4}" src="/images/Nordover_Myk_Start_1080p.mp4" type="video/mp4">
         </video>
+
+        <!-- Control de Audio del Video -->
+        <div id="hero-audio-container" class="absolute top-24 right-6 z-40 flex items-center gap-2.5">
+            <div id="hero-audio-panel"
+                class="opacity-0 scale-95 pointer-events-none transition-all duration-200 origin-right flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/75 backdrop-blur-xl border-2 border-neutral-900 shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.9)] text-neutral-900">
+                <button type="button" id="hero-mute-btn"
+                    class="text-neutral-900 hover:text-black transition-colors flex items-center justify-center focus:outline-none cursor-pointer"
+                    aria-label="Silenciar o activar sonido">
+                    <span id="hero-panel-icon-wrap" class="flex items-center justify-center">
+                        <i data-lucide="volume-x" class="w-4 h-4"></i>
+                    </span>
+                </button>
+                <input type="range" id="hero-volume-slider" min="0" max="1" step="0.05" value="0.6"
+                    class="w-24 accent-neutral-900 cursor-pointer h-1.5 rounded-lg"
+                    aria-label="Volumen del video">
+            </div>
+            <button type="button" id="hero-audio-toggle" aria-expanded="false"
+                class="w-11 h-11 rounded-2xl flex items-center justify-center bg-white/75 hover:bg-white/90 backdrop-blur-xl border-2 border-neutral-900 shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_2px_rgba(255,255,255,0.9)] text-neutral-900 transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none cursor-pointer"
+                aria-label="Control de sonido">
+                <span id="hero-audio-icon-wrap" class="flex items-center justify-center">
+                    <i data-lucide="volume-x" class="w-5 h-5"></i>
+                </span>
+            </button>
+        </div>
 
         <!-- FADE DEGRADADO PARA FUNDIR CON EL FONDO Y EVITAR CORTE SECO -->
         <div class="absolute inset-0 z-10 pointer-events-none"
@@ -664,6 +688,8 @@
         map.fitBounds(polyline.getBounds(), { padding: [50, 50] });
         /*]]>*/
     </script>
+    <!-- Control de audio del video Hero -->
+    <script th:src="@{/js/hero-audio.js}"></script>
 </body>
 
 </html>
