@@ -1,5 +1,6 @@
 const translations = {
     'es': {
+        'Volver': 'Volver',
         'nav-home': 'Inicio',
         'nav-mission': 'La Misión',
         'nav-fleet': 'Flota',
@@ -43,7 +44,7 @@ const translations = {
         'cap-title': 'ALBERTO SIERRA',
         'cap-role': 'Capitán y líder de la expedición',
         'cap-p1': 'Colombiano y noruego, Alberto Sierra ha dedicado gran parte de su vida al mar.',
-        'cap-p2': 'Su experiencia marítima comenzó en Colombia, donde prestó servicio en la Infantería de Marina (1977–1978), y continuó en la Marina Mercante internacional (1981–1984). Durante su trayectoria como marino realizó nueve cruces del océano Atlántico y dos del Pacífico, a bordo de otros buques, no de El Loco David. También cuenta con años de experiencia en navegación a vela y regatas en aguas europeas.',
+        'cap-p2': 'Su experiencia marítima comenzó en Colombia, donde prestó servicio en la Infantería de Marina desde febrero de 1977 hasta finales de febrero de 1979, y continuó en la Marina Mercante internacional (1981–1984). Durante su trayectoria como marino realizó nueve cruces del océano Atlántico y dos del Pacífico, a bordo de otros buques, no de El Loco David. También cuenta con años de experiencia en navegación a vela y regatas en aguas europeas.',
         'cap-p3': 'Hoy, como capitán del velero El Loco David, Alberto dirige los preparativos de una expedición que conecta sus dos países y más de cuatro décadas de vinculación con el mar.',
         'cap-p4': 'El objetivo es navegar hacia Groenlandia y el Ártico canadiense, intentar atravesar el Paso del Noroeste de este a oeste y continuar posteriormente hacia Alaska.',
         'cap-p5': 'Dos países. Una vida ligada al mar. Una expedición.',
@@ -239,6 +240,7 @@ const translations = {
         'donation-terms-contact-p1': 'Si tiene alguna pregunta, consulta o requiere aclaraciones sobre las condiciones de donación, puede comunicarse con nosotros por medio de los siguientes canales oficiales:<br>• Teléfono: +47 907 06 318<br>• Correo Electrónico: alberto@ellocodavid.com<br>• Dirección fiscal: Erling Skjalgssons gate 16A, 0267 Oslo, Noruega'
     },
     'en': {
+        'Volver': 'Back',
         'nav-home': 'Home',
         'nav-mission': 'The Mission',
         'nav-fleet': 'Fleet',
@@ -265,7 +267,7 @@ const translations = {
         'story-subtitle': 'Discover the heart of our expedition.',
         'story-h3': 'EL LOCO DAVID',
         'story-specs': 'Motiva 49 · Steel-hulled Ocean-Going Sailing Yacht · Danish Design · 1996 · Norwegian Flag',
-        'story-p1': 'El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska',
+        'story-p1': 'El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska.',
         'story-p2': 'The vessel currently continues in a process of modernization and preparation for future voyages. Every new system and improvement brings us one step closer to our goal.',
         'story-p3': 'Among the primary objectives of its future voyages is the attempt to transit the legendary Northwest Passage, one of the most challenging maritime routes on the planet.',
         'story-p4': 'Furthermore, we look forward to exploring future possibilities for participating in scientific research and environmental data collection in the Arctic.',
@@ -282,7 +284,7 @@ const translations = {
         'cap-title': 'ALBERTO SIERRA',
         'cap-role': 'Captain and Expedition Leader',
         'cap-p1': 'Colombian and Norwegian, Alberto Sierra has dedicated much of his life to the sea.',
-        'cap-p2': 'His maritime experience began in Colombia, where he served in the Marine Infantry (1977–1978), followed by service in the international merchant marine (1981–1984). During his seafaring career, he crossed the Atlantic Ocean nine times and the Pacific Ocean twice aboard other vessels, not El Loco David. He also has years of sailing and racing experience in European waters.',
+        'cap-p2': 'His maritime experience began in Colombia, where he served in the Marine Infantry from February 1977 through the end of February 1979, followed by service in the international merchant marine (1981–1984). During his seafaring career, he crossed the Atlantic Ocean nine times and the Pacific Ocean twice aboard other vessels, not El Loco David. He also has years of sailing and racing experience in European waters.',
         'cap-p3': 'Today, as captain of El Loco David, Alberto leads preparations for an expedition connecting his two home countries and drawing on more than four decades of maritime experience.',
         'cap-p4': 'The goal is to sail towards Greenland and the Canadian Arctic, attempt the Northwest Passage from east to west, and then continue towards Alaska.',
         'cap-p5': 'Two countries. A life connected to the sea. One expedition.',
@@ -478,6 +480,7 @@ const translations = {
         'donation-terms-contact-p1': 'If you have any questions, inquiries, or need clarification regarding the donation terms, you can contact us through the following official channels:<br>• Phone: +47 907 06 318<br>• Email: alberto@ellocodavid.com<br>• Address: Erling Skjalgssons gate 16A, 0267 Oslo, Norway'
     },
     'no': {
+        'Volver': 'Tilbake',
         'nav-home': 'Hjem',
         'nav-mission': 'Oppdraget',
         'nav-fleet': 'Flåte',
@@ -521,7 +524,7 @@ const translations = {
         'cap-title': 'ALBERTO SIERRA',
         'cap-role': 'Kaptein og ekspedisjonsleder',
         'cap-p1': 'Som colombianer og nordmann har Alberto Sierra viet store deler av livet sitt til havet.',
-        'cap-p2': 'Hans maritime erfaring begynte i Colombia, hvor han tjenestegjorde i marineinfanteriet (1977–1978), og fortsatte i den internasjonale handelsflåten (1981–1984). I løpet av sin karriere til sjøs krysset han Atlanterhavet ni ganger og Stillehavet to ganger om bord på andre fartøy, ikke El Loco David. Han har også mange års erfaring fra seilas og regattaer i europeiske farvann.',
+        'cap-p2': 'Hans maritime erfaring begynte i Colombia, hvor han tjenestegjorde i marineinfanteriet fra februar 1977 til og med februar 1979, og fortsatte i den internasjonale handelsflåten (1981–1984). I løpet av sin karriere til sjøs krysset han Atlanterhavet ni ganger og Stillehavet to ganger om bord på andre fartøy, ikke El Loco David. Han har også mange års erfaring fra seilas og regattaer i europeiske farvann.',
         'cap-p3': 'I dag leder Alberto, som kaptein på seilbåten El Loco David, forberedelsene til en ekspedisjon som knytter sammen hans to hjemland og mer enn fire tiår med maritim erfaring.',
         'cap-p4': 'Målet er å seile til Grønland og videre inn i det kanadiske Arktis, forsøke å gjennomføre Nordvestpassasjen fra øst til vest og deretter fortsette mot Alaska.',
         'cap-p5': 'To land. Et liv knyttet til havet. Én ekspedisjon.',
@@ -601,7 +604,7 @@ const translations = {
         'donar-vipps-info': 'Du vil bli videresendt til Vipps for å fullføre betalingen. Vipps er Norges mest populære betalingsmetode.',
         'donar-paypal-info': 'Du blir videresendt til PayPal for å fullføre betalingen på en sikker måte. Du kan betale med PayPal-kontoen din eller med betalingskort.',
         'donar-qr-instructions': 'Skann denne QR-koden fra Vipps-appen din for å gi ditt bidrag:',
-        'donar-qr-tip': 'Åpne Vipps på mobilen din, velg skann-alternativet og peker mot denne koden.',
+        'donar-qr-tip': 'Åpne Vipps, velg Skann og rett kameraet mot QR-koden.',
         'donar-submit': 'Støtt prosjektet',
         'donar-exito-gracias': '(Tusen takk!)',
         'donar-exito-desc': 'Vi har mottatt bidraget ditt. Din betingelsesløse støtte er motoren som driver oss til å fortsette å utforske.',
@@ -696,7 +699,7 @@ const translations = {
         'routes-history-title': 'Historikk over fullførte seilaser',
         'admin-routes-history-title': 'Seilashistorikk',
         'nav-about': 'Om oss',
-        'about-title-1': 'Hva er "Loco David"?',
+        'about-title-1': 'Hva er El Loco David?',
         'about-p1-1': 'El Loco David er ikke en ekspedisjon.',
         'about-p1-2': 'Det er den virkelige prosessen med å transformere en stålseilbåt til en plattform for fremtidige havcruise.',
         'about-p1-3': 'Her deler vi fremgang, feil, reparasjoner, læring og utfordringer.',
