@@ -101,8 +101,8 @@ class CorrectionsVerificationTest {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString(
-                        "El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.")))
-                .andExpect(content().string(containsString("1977–1978")))
+                        "Estamos preparando a El Loco David para navegar en alta mar.")))
+                .andExpect(content().string(containsString("Desde febrero de 1977 hasta finales de febrero de 1979")))
                 .andExpect(content().string(containsString("href=\"/donar?method=qr\"")))
                 .andExpect(content().string(containsString("/images/Nordover_Myk_Start_1080p.mp4")))
                 .andExpect(content().string(not(containsString("nuevo-barco.mp4"))))
@@ -188,7 +188,7 @@ class CorrectionsVerificationTest {
                 .andExpect(model().attribute("errorKey", "donar-paypal-error"))
                 .andExpect(content().string(containsString("value=\"paypal\"")))
                 .andExpect(content().string(containsString("data-i18n=\"donar-paypal-error\"")))
-                .andExpect(content().string(containsString("Error al iniciar el pago con PayPal")))
+                .andExpect(content().string(containsString("No pudimos iniciar el pago con PayPal. Vuelve a intentarlo o contáctanos.")))
                 .andExpect(content().string(not(containsString("Simulated error"))));
 
         // 4. Forwarded HTTPS host headers are used when app.base-url is localhost
@@ -225,11 +225,11 @@ class CorrectionsVerificationTest {
         initializer.run();
 
         verify(descRepo).save(legacy);
-        assertEquals("El Loco David es un Motiva 49 de diseño danés y casco de acero. Estamos preparando el velero para navegar en alta mar. Nuestro objetivo es llegar a Groenlandia e intentar cruzar el Paso del Noroeste de este a oeste antes de seguir hacia Alaska.",
+        assertEquals("Estamos preparando a El Loco David para navegar en alta mar. Revisamos la jarcia, probamos los equipos y adaptamos el velero para las largas travesías en aguas del norte.",
                 legacy.getDescripcionEs());
-        assertEquals("El Loco David is a Danish-designed, steel-hulled Motiva 49. We are preparing the boat for ocean sailing. Our goal is to sail to Greenland and attempt an east-to-west transit of the Northwest Passage before continuing to Alaska",
+        assertEquals("We’re getting El Loco David ready for ocean sailing. We’re inspecting the rigging, testing the equipment and adapting the yacht for long passages in northern waters.",
                 legacy.getDescripcionEn());
-        assertEquals("El Loco David er en danskdesignet Motiva 49 med stålskrog. Vi gjør båten klar for havseilas. Målet er å seile via Grønland og forsøke å krysse Nordvestpassasjen fra øst til vest før vi fortsetter mot Alaska.",
+        assertEquals("Før vi legger ut på havet, går vi gjennom riggen, tester utstyret og gjør El Loco David klar for lange etapper i nord.",
                 legacy.getDescripcionNo());
     }
 
@@ -239,10 +239,10 @@ class CorrectionsVerificationTest {
         String userRutasHtml = Files.readString(Path.of("src/main/resources/templates/user-rutas.html"));
         String adminRutasHtml = Files.readString(Path.of("src/main/resources/templates/admin-rutas.html"));
 
-        // 1. Story p1 in ES, EN, NO
-        assertTrue(translationsJs.contains("El Loco David es un Motiva 49 de diseño danés y casco de acero."));
-        assertTrue(translationsJs.contains("El Loco David is a Danish-designed, steel-hulled Motiva 49."));
-        assertTrue(translationsJs.contains("El Loco David er en danskdesignet Motiva 49 med stålskrog."));
+        // 1. Story p1 in ES, EN, NO (Documento 01 B05)
+        assertTrue(translationsJs.contains("Estamos preparando a El Loco David para navegar en alta mar."));
+        assertTrue(translationsJs.contains("We’re getting El Loco David ready for ocean sailing."));
+        assertTrue(translationsJs.contains("Før vi legger ut på havet, går vi gjennom riggen"));
 
         // 3. Routes history translation keys & templates
         assertTrue(userRutasHtml.contains("data-i18n=\"routes-history-title\""));
@@ -254,10 +254,10 @@ class CorrectionsVerificationTest {
         assertTrue(translationsJs.contains("'admin-routes-history-title': 'Voyages History'"));
         assertTrue(translationsJs.contains("'admin-routes-history-title': 'Seilashistorikk'"));
 
-        // 4. Captain 1977-1978 in all 3 languages
-        assertTrue(translationsJs.contains("Infantería de Marina (1977–1978)"));
-        assertTrue(translationsJs.contains("Marine Infantry (1977–1978)"));
-        assertTrue(translationsJs.contains("marineinfanteriet (1977–1978)"));
+        // 4. Captain Marine Infantry dates in all 3 languages (Documento 01 B11)
+        assertTrue(translationsJs.contains("febrero de 1977 hasta finales de febrero de 1979"));
+        assertTrue(translationsJs.contains("February 1977 through the end of February 1979"));
+        assertTrue(translationsJs.contains("februar 1977 til og med februar 1979"));
 
         // 5. Floating Vipps button points to QR tab
         assertTrue(translationsJs.contains("vippsBtn.href = '/donar?method=qr';"));
@@ -271,13 +271,13 @@ class CorrectionsVerificationTest {
         assertTrue(translationsJs.contains("applyCustomTranslations(lang, true)"));
         assertTrue(translationsJs.contains("googtrans_reload_"));
 
-        // 7. Floating donate container stops before footer, hides over Hero on /, and PayPal error is in ES/EN/NO
+        // 7. Floating donate container stops before footer, hides over Hero on /, and PayPal error is in ES/EN/NO (E20)
         assertTrue(translationsJs.contains("floating-donate-container"));
         assertTrue(translationsJs.contains("document.getElementById('hero-vipps-btn')"));
         assertTrue(translationsJs.contains("footer.getBoundingClientRect().top"));
         assertTrue(translationsJs.contains("py-2.5 px-4 text-xs sm:py-3.5 sm:px-6 sm:text-base"));
-        assertTrue(translationsJs.contains("'donar-paypal-error': 'Error al iniciar el pago con PayPal'"));
-        assertTrue(translationsJs.contains("'donar-paypal-error': 'Error starting PayPal payment'"));
-        assertTrue(translationsJs.contains("'donar-paypal-error': 'Feil ved oppstart av PayPal-betaling'"));
+        assertTrue(translationsJs.contains("'donar-paypal-error': 'No pudimos iniciar el pago con PayPal. Vuelve a intentarlo o contáctanos.'"));
+        assertTrue(translationsJs.contains("'donar-paypal-error': 'We couldn’t start your PayPal payment. Please try again or contact us.'"));
+        assertTrue(translationsJs.contains("'donar-paypal-error': 'Vi fikk ikke startet betalingen med PayPal. Prøv igjen eller kontakt oss.'"));
     }
 }

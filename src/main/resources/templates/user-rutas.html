@@ -27,7 +27,7 @@
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center p-0.5 shadow-lg shadow-primary/20">
                     <div class="w-full h-full bg-background rounded-full flex items-center justify-center overflow-hidden">
-                        <img th:src="@{/images/logo-locodavid.jpg}" class="w-full h-full object-cover rounded-full" alt="Logo">
+                        <img th:src="@{/images/logo-locodavid.jpg}" class="w-full h-full object-cover rounded-full" alt="El Loco David – ir al inicio" data-i18n-alt="logo-alt">
                     </div>
                 </div>
                 <div class="font-bold text-xl tracking-wide text-white">EL LOCO <span class="text-primary font-light">DAVID</span></div>
@@ -46,7 +46,7 @@
                 </div>
                 <form th:action="@{/logout}" method="post">
                     <button type="submit" class="btn-outline hidden sm:inline-flex items-center gap-2 border-red-500/30 text-red-400 hover:bg-red-500/10 hover:text-red-300 hover:border-red-400">
-                        <i data-lucide="log-out" class="w-4 h-4"></i> Salir
+                        <i data-lucide="log-out" class="w-4 h-4"></i> <span data-i18n="logout">Cerrar sesión</span>
                     </button>
                 </form>
             </div>
@@ -202,20 +202,17 @@
             <!-- FOOTER -->
     <footer class="w-full bg-[#1f2937] border-t border-white/10 py-16 mt-16 relative z-50">
         <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-10">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start justify-between gap-10">
                 <!-- Branding -->
-                <div class="text-center md:text-left">
+                <div class="text-center lg:text-left">
                     <h4 class="text-white text-2xl font-bold tracking-wider mb-2">EL LOCO <span
                             class="text-primary font-light">DAVID</span></h4>
-                    <p class="text-slate-400 mb-4" data-i18n="foot-desc">Expedición Marítima Polar</p>
-                    <div class="mb-6">
-                        <a th:href="@{/politicas}"
-                            class="text-xs text-slate-400 hover:text-white transition-colors border-b border-dashed border-slate-500 hover:border-white"
-                            data-i18n="foot-policies">Información Legal y Política de Privacidad</a>
-                    </div>
+                    <p class="text-slate-400 mb-2" data-i18n="foot-desc">Expedición polar a vela</p>
+                    <p class="text-xs text-slate-400 mb-6" data-i18n="foot-credits">© El Loco David AS</p>
                     <!-- Redes Sociales -->
-                    <div class="flex items-center justify-center md:justify-start gap-4">
+                    <div class="flex items-center justify-center lg:justify-start gap-4">
                         <a href="https://www.instagram.com/ellocodavidexpeditions?igsh=NDJra2UzOHU3Ymhq" target="_blank"
+                            aria-label="Instagram" title="Instagram"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-pink-500/20 flex items-center justify-center text-slate-400 hover:text-pink-400 transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -225,6 +222,7 @@
                             </svg>
                         </a>
                         <a href="https://facebook.com" target="_blank"
+                            aria-label="Facebook" title="Facebook"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-blue-500/20 flex items-center justify-center text-slate-400 hover:text-blue-400 transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -232,6 +230,7 @@
                             </svg>
                         </a>
                         <a href="https://www.tiktok.com/@elcolombonoruego" target="_blank"
+                            aria-label="TikTok" title="TikTok"
                             class="w-10 h-10 rounded-full bg-white/5 hover:bg-zinc-700/50 flex items-center justify-center text-slate-400 hover:text-white transition-colors border border-white/10">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -242,25 +241,34 @@
                 </div>
 
                 <!-- Contacto Estilo Bento -->
-                <div
-                    class="flex flex-col sm:flex-row items-center gap-8 md:gap-12 bg-[#0f172a]/50 px-10 py-6 rounded-3xl border border-white/5 shadow-inner">
-                    <div class="text-center">
-                        <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-2"
-                            data-i18n="foot-contact">Contáctanos</div>
-                        <div class="text-white font-medium flex items-center justify-center gap-3 text-lg">
-                            <i data-lucide="phone" class="w-5 h-5 text-primary"></i> +47 907 06 318
+                <div class="flex flex-col gap-6 bg-[#0f172a]/50 px-8 py-6 rounded-3xl border border-white/5 shadow-inner max-w-2xl w-full lg:w-auto">
+                    <div class="text-[11px] text-primaryLight font-mono tracking-widest uppercase text-center lg:text-left"
+                        data-i18n="foot-contact">Contacto</div>
+                    <div class="flex flex-col sm:flex-row items-center gap-6 md:gap-10">
+                        <div class="text-center sm:text-left">
+                            <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-1"
+                                data-i18n="foot-phone">Teléfono</div>
+                            <a href="tel:+4790706318" class="text-white hover:text-primaryLight transition-colors font-medium flex items-center justify-center sm:justify-start gap-2.5 text-base sm:text-lg whitespace-nowrap">
+                                <i data-lucide="phone" class="w-4 h-4 text-primary shrink-0"></i> +47 907 06 318
+                            </a>
+                        </div>
+                        <div class="hidden sm:block w-px h-10 bg-white/10"></div>
+                        <div class="block sm:hidden h-px w-24 bg-white/10"></div>
+                        <div class="text-center sm:text-left">
+                            <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-1"
+                                data-i18n="foot-email">Correo electrónico</div>
+                            <a href="mailto:alberto@ellocodavid.com" class="text-white hover:text-primaryLight transition-colors font-medium flex items-center justify-center sm:justify-start gap-2.5 text-base sm:text-lg">
+                                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0"></i> alberto@ellocodavid.com
+                            </a>
                         </div>
                     </div>
-                    <!-- Divisor -->
-                    <div class="hidden sm:block w-px h-12 bg-white/10"></div>
-                    <div class="block sm:hidden h-px w-24 bg-white/10"></div>
-                    <div class="text-center">
-                        <div class="text-[11px] text-slate-400 font-mono tracking-widest uppercase mb-2"
-                            data-i18n="foot-email">Correo Electrónico
-                        </div>
-                        <div class="text-white font-medium flex items-center justify-center gap-3 text-lg">
-                            <i data-lucide="mail" class="w-5 h-5 text-accent"></i> alberto@ellocodavid.com
-                        </div>
+                    <div class="pt-4 border-t border-white/10 text-center lg:text-left space-y-2">
+                        <div class="text-xs font-semibold text-white uppercase tracking-wider"
+                            data-i18n="contact-press-title">Prensa y patrocinadores</div>
+                        <p class="text-xs text-slate-300 leading-relaxed" data-i18n="contact-press-desc">¿Quieres solicitar una entrevista, pedir fotografías o hablar sobre una posible colaboración? Escríbele directamente a Alberto Sierra. No necesitas registrarte.</p>
+                        <a href="mailto:alberto@ellocodavid.com"
+                            class="inline-flex items-center gap-2 text-xs font-semibold text-primaryLight hover:text-white underline transition-colors"
+                            data-i18n="contact-press-btn">Escribirle a Alberto</a>
                     </div>
                 </div>
             </div>
@@ -269,10 +277,19 @@
             <div class="w-full h-px bg-white/10"></div>
 
             <!-- Disclaimer -->
-            <div class="text-[11px] text-slate-400/70 leading-relaxed text-justify space-y-3 max-w-7xl">
-                <p data-i18n="foot-disclaimer-text-1">Nos esforzamos por mantener toda la información publicada en este sitio web actualizada y precisa. Sin embargo, los planes de navegación, rutas, fechas, itinerarios, actividades, disponibilidad de productos o servicios y demás contenidos pueden modificarse sin previo aviso debido a condiciones meteorológicas, factores técnicos, operativos, de seguridad o cualquier otra circunstancia fuera de nuestro control.</p>
-                <p data-i18n="foot-disclaimer-text-2">Aunque procuramos ofrecer información confiable, no garantizamos que el contenido esté siempre completo, actualizado o libre de errores. El Loco David Expedition se reserva el derecho de modificar, actualizar o eliminar cualquier información del sitio web en cualquier momento y sin previo aviso.</p>
-                <p class="font-medium text-slate-300/90" data-i18n="foot-disclaimer-text-3">El uso de este sitio web implica la aceptación de nuestros <a href="/politicas" class="text-primaryLight hover:text-white underline transition-colors">Términos y Condiciones</a>, así como de nuestra <a href="/politicas" class="text-primaryLight hover:text-white underline transition-colors">Política de Privacidad</a>.</p>
+            <div class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed text-left space-y-3 max-w-7xl">
+                <p class="text-slate-200" data-i18n="foot-disclaimer-text-1">Procuramos mantener el sitio actualizado. El tiempo, el hielo, los problemas técnicos y las condiciones de seguridad pueden obligarnos a cambiar rutas, fechas, actividades y servicios con poca antelación.</p>
+                <p class="text-slate-300" data-i18n="foot-disclaimer-text-2">La información puede contener errores o estar incompleta. El Loco David Expedition podrá actualizar o retirar contenidos sin previo aviso.</p>
+                <p class="font-normal text-slate-200" data-i18n="foot-disclaimer-text-3">Al usar este sitio, aceptas nuestras condiciones de uso. En la política de privacidad explicamos cómo tratamos los datos personales.</p>
+                <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm">
+                    <a href="/politicas" class="text-slate-300 hover:text-white underline font-medium transition-colors" data-i18n="foot-policies">Información legal y privacidad</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#condiciones-uso" class="text-slate-300 hover:text-white underline transition-colors" data-i18n="foot-terms">Condiciones de uso</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#privacidad" class="text-slate-300 hover:text-white underline transition-colors" data-i18n="foot-privacy">Política de privacidad</a>
+                    <span class="text-slate-500">|</span>
+                    <a href="/politicas#condiciones-vipps" class="text-primaryLight hover:text-white underline font-medium transition-colors" data-i18n="foot-donation-terms">Condiciones de los aportes por Vipps y PayPal</a>
+                </div>
             </div>
         </div>
     </footer>
