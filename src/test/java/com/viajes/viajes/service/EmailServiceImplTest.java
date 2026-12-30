@@ -49,7 +49,7 @@ class EmailServiceImplTest {
         RestClient.Builder builder = RestClient.builder();
         mockServer = MockRestServiceServer.bindTo(builder).build();
 
-        emailService = new EmailServiceImpl(stubMailSender, builder);
+        emailService = new EmailServiceImpl(stubMailSender, builder.build());
         ReflectionTestUtils.setField(emailService, "brevoApiKey", "");
         ReflectionTestUtils.setField(emailService, "brevoApiUrl", BREVO_API_URL);
         ReflectionTestUtils.setField(emailService, "fromEmail", "ellocodavid981@gmail.com");

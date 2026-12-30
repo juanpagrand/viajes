@@ -35,8 +35,8 @@ public class EmailServiceImpl implements EmailService {
     private String mailPassword;
 
     @Autowired
-    public EmailServiceImpl(JavaMailSender mailSender, RestClient.Builder restClientBuilder) {
-        this(mailSender, restClientBuilder.build());
+    public EmailServiceImpl(JavaMailSender mailSender) {
+        this(mailSender, RestClient.create());
     }
 
     EmailServiceImpl(JavaMailSender mailSender, RestClient restClient) {
